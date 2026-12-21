@@ -1,0 +1,211 @@
+{
+ "url": "https://www.ebay.com/",
+ "host": "www.ebay.com",
+ "ts": 1797826214000,
+ "globals": {
+  "GHpre": {
+   "ghxc": [
+    "aceltreatment1",
+    "search.ebayLiveAutoSuggestions",
+    "search.ebayLiveRelevantEventRouting"
+   ],
+   "ghxs": [
+    "IDENTIFY_SHIPPING_ADDRESS_IN_UPPER_FUNNEL_GBX"
+   ],
+   "userAuth": false,
+   "userId": "<redacted>",
+   "fn": "<redacted>",
+   "shipToLocation": "<redacted>"
+  },
+  "utag": "[present]",
+  "utag_data": "[present]",
+  "fbq": "[function]",
+  "google_tag_manager": "[present]"
+ },
+ "globalKeys": [
+  "$ssgST",
+  "AssetLoadMetrics",
+  "__uzdbm_3",
+  "SSJSConnectorObj",
+  "ssConf",
+  "GHpre",
+  "GH",
+  "Marko",
+  "$MUID",
+  "$ssg",
+  "__RAPTOR_PUBSUB",
+  "ssTimeLogs",
+  "$ebay",
+  "$i18n",
+  "widget_platform",
+  "$",
+  "jQuery",
+  "webpackChunkglobalheaderweb",
+  "HttpClient",
+  "_eaTrks",
+  "trkCorrelationSessionInfo",
+  "TaaSDynamic",
+  "$trk",
+  "tracking",
+  "TaaSTrackingCore",
+  "_plsUBTCookies",
+  "TrackingQueue",
+  "sendBeacon",
+  "trackImpression",
+  "__DP_PAGE__",
+  "cosHeadersInfo",
+  "eBayAC",
+  "IFHMainConfig",
+  "madrona",
+  "utag_data",
+  "Inflow",
+  "utag_condload",
+  "utag",
+  "__tealium_twc_switch",
+  "dataLayer",
+  "gtagRename",
+  "gtag",
+  "criteo_q",
+  "md5",
+  "fbq",
+  "_fbq",
+  "snaptr",
+  "rdt",
+  "pintrk",
+  "GadgetPlatform",
+  "eaTrack",
+  "google_tag_data",
+  "google_tag_manager",
+  "redditNormalizeEmail",
+  "DFP",
+  "diTelemetry",
+  "initFingerprinting",
+  "hardwareSpecs",
+  "visualCanvasHash",
+  "canvasHashValue",
+  "ebay"
+ ],
+ "vendorApi": {},
+ "resources": [
+  "https://ir.ebaystatic.com/rs/c/discoveryplatformweb/d-BeSwRnd1.js",
+  "https://cas.avalon.perfdrive.com/jsdata",
+  "https://sherlock-events-sampler.ebay.com/eventsPerServiceStrategy",
+  "https://www.ebay.com/sch/ajax/autocomplete",
+  "https://rover.ebay.com/roverimp/0/0/9",
+  "https://mkttag.ebay.com/tag-manager/v1/tag/utag.js",
+  "https://dynamic.criteo.com/js/ld/ld.js",
+  "https://connect.facebook.net/en_US/fbevents.js",
+  "https://www.googletagmanager.com/gtag/js?id=AW-1070599711",
+  "https://sc-static.net/scevent.min.js",
+  "https://www.redditstatic.com/ads/pixel.js",
+  "https://s.pinimg.com/ct/core.js",
+  "https://www.facebook.com/tr/?id=775033202546050&ev=PageView&expv2[0]=pl1&expv2[1]=el3&expv2[2]=bc1",
+  "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/1070599711/?tag_exp=115616985~115938465~115938469",
+  "https://ad.doubleclick.net/activity;src=13341218;type=us_ho0;u5=<redacted>;tag_exp=115938466~115938469;_dc_test=1",
+  "https://svcs.ebay.com/ufeservice/v1/metrics"
+ ],
+ "scripts": [
+  "https://mkttag.ebay.com/tag-manager/v1/tag/utag.js",
+  "https://connect.facebook.net/en_US/fbevents.js",
+  "https://www.googletagmanager.com/gtag/js?id=AW-1070599711",
+  "https://s.pinimg.com/ct/core.js"
+ ],
+ "cookies": {
+  "ds2": "<redacted>",
+  "__uzma": "<redacted>",
+  "__uzmb": "<redacted>",
+  "__ssds": "<redacted>",
+  "utag_main__sn": "<redacted>",
+  "utag_main_ses_id": "<redacted>",
+  "_gcl_au": "<redacted>",
+  "_fbp": "<redacted>",
+  "utag_main__ss": "<redacted>",
+  "bm_so": "<redacted>",
+  "__uzmc": "<redacted>",
+  "_rdt_uuid": "<redacted>",
+  "_pin_unauth": "<redacted>",
+  "bm_sv": "<redacted>",
+  "ebay": "<redacted>",
+  "utag_main__se": "<redacted>",
+  "dp1": "<redacted>"
+ },
+ "local": {
+  "autotrack_parent_impression_id": "<redacted>",
+  "lastExternalReferrerTime": "<redacted>",
+  "radRandom": "<redacted>",
+  "autocomplete_active_factors": "<redacted>",
+  "autotrack_branching_impressions": "<redacted>",
+  "_gcl_ls": "<redacted>",
+  "autocomplete_dweb_url": "<redacted>"
+ },
+ "session": {},
+ "dataLayer": [
+  {
+   "event": "gtm.dom"
+  },
+  {
+   "event": "gtm.load"
+  }
+ ],
+ "inline": [
+  {
+   "source": "inline-script",
+   "container": "experiments",
+   "data": [
+    {
+     "featureFlag": "EP_ELEVATED_TRAITS",
+     "value": true
+    },
+    {
+     "featureFlag": "homepage.EagerPagination",
+     "value": {}
+    },
+    {
+     "featureFlag": "live.eventCcuPollingRefresh",
+     "value": {}
+    },
+    {
+     "featureFlag": "live.tileRedesignSellerAndChannel",
+     "value": {
+      "poolName": "discoveryplatformweb",
+      "treatedExperiment": "348238",
+      "live.tileRedesignSellerAndChannel": 0
+     }
+    }
+   ]
+  },
+  {
+   "source": "inline-script",
+   "container": "features",
+   "data": {
+    "enableAnimations": false,
+    "enableHintPinToTop": true,
+    "enableShopTheLook": true,
+    "enablePersistedQuery": true,
+    "enableImageLazyLoad": true,
+    "enableUniversalURL": true,
+    "interestPanelMaxInterests": 10,
+    "enableRecoActionCarousel": "none",
+    "enableForYouTourtip": true,
+    "enableHomepageEagerPagination": true,
+    "profiles.revamped": false,
+    "SIM_INLINE_RECOMMENDATIONS": true,
+    "enableWatchVariationPicker": true,
+    "liveEventCardRefreshIntervalMs": 2000,
+    "Live.FollowSeller.AlwaysOn": "FOLLOW_BUTTON"
+   }
+  },
+  {
+   "source": "inline-script",
+   "container": "document",
+   "data": {
+    "note": "fingerprinting snippet stand-in",
+    "ctx": "getContext('webgl')||getContext('experimental-webgl')"
+   }
+  }
+ ],
+ "dom": [],
+ "refetched": [],
+ "net": null,
+ "errors": []
+}
