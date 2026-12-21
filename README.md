@@ -45,7 +45,7 @@ node scripts/live-check.mjs <url> [<url>]  # runs the real pipeline on live site
 ## Credits
 
 - Extension icons: [Ab test icons created by nangicon - Flaticon](https://www.flaticon.com/free-icons/ab-test)
-- By [Pritul Patel](https://www.linkedin.com/in/pritul-patel) · © Sigma Squared LLC
+- By [Pritul Patel](https://www.linkedin.com/in/pritul-patel)
 
 ## License
 
