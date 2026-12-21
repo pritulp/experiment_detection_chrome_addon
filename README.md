@@ -1,57 +1,52 @@
-# Experiment Detector Chrome Extension
+# Experiment Detector
 
-A Chrome extension that detects A/B testing and experimentation platforms running on websites. It identifies popular experimentation platforms and shows active experiments running on the current page.
+A Chrome extension that shows how any website experiments. Open it on a site to see which experimentation and feature-flag platforms it runs, whether third-party vendors or an **in-house** platform. It also shows the site's marketing and analytics stack.
 
-## Features
+## What you see
 
-- Detects popular experimentation platforms (Optimizely, VWO, Google Optimize, LaunchDarkly, Split.io, etc.)
-- Shows active experiments and their variations
-- Real-time monitoring of dynamically loaded experiments
-- Clean and modern UI
+- **Summary:** the experimentation platform the site runs (a named vendor, an in-house platform, or both), labeled Third-party / Built in-house, with signal bars showing how strong the evidence is.
+- **Experimentation check:** Feature flags / gating, Web A/B testing, Product experimentation, In-house tooling.
+- **Evidence:** how we know (each signal rated strong, medium or weak), plus the experiments and flags this browser was assigned.
+- **Marketing & analytics stack:** analytics, CDP, tag manager, session replay, marketing and consent tools.
 
-## Supported Platforms
+## What it detects
 
-The extension can detect the following experimentation platforms:
-- Optimizely
-- VWO (Visual Website Optimizer)
-- Google Optimize
-- LaunchDarkly
-- Split.io
-- Amplitude Experiment
-- And more through generic detection
+**Web A/B testing:** Optimizely Web, VWO, AB Tasty, Kameleoon, Convert, Adobe Target, Dynamic Yield, Monetate, SiteSpect, ABlyft, Webtrends Optimize, Mutiny, Intellimize, Unbounce Smart Traffic, Omniconvert, Oracle Maxymiser, Evolv AI, Conductrics, Varify.io, Google Optimize (sunset).
 
-## Installation
+**Feature flags / gating:** LaunchDarkly, Split (Harness FME), Flagsmith, Unleash, ConfigCat, DevCycle, Flipt, CloudBees Feature Management, Firebase Remote Config, AWS AppConfig / Evidently, Vercel Flags, Hypertune.
 
-1. Clone this repository or download the source code
-2. Open Chrome and navigate to `chrome://extensions/`
-3. Enable "Developer mode" in the top right corner
-4. Click "Load unpacked" and select the directory containing the extension files
+**Product experimentation:** Statsig, Eppo, GrowthBook, PostHog, Amplitude Experiment, Optimizely Feature Experimentation, AB Tasty Feature Experimentation (Flagship), Kameleoon Full Stack, VWO Feature Management, ABsmartly.
 
-## Usage
+**In-house platforms:** first-party experiment data with no vendor behind it. Examples are experiment/variant lists embedded in the page, experiment variables on `window`, the site's own assignment API (with Deep scan), and exposure events in the dataLayer. Detection uses page signals only, never the site's domain name.
 
-1. Click the extension icon in your Chrome toolbar to open the popup
-2. The extension will automatically scan the current page for:
-   - Experimentation platforms
-   - Active experiments
-   - Experiment variations
-3. Results will be displayed in a clean, organized interface
+## Deep scan
+
+Some sites bundle their vendor SDK into their own code or fetch assignments from their own servers. **Deep scan** (the toggle in the footer) asks Chrome for permission to read all sites. While it's on, a small script records experiment and flag network responses from page load onward. Reload a page once after turning it on. Turn it off at any time; the permission is removed with it.
+
+## Privacy
+
+All analysis happens locally in your browser. Nothing is collected, stored remotely or transmitted. The only setting saved is whether Deep scan is on. Long or sensitive values (lists, IPs, emails, tokens) are never displayed.
+
+## Install (development)
+
+1. `chrome://extensions` → enable **Developer mode**
+2. **Load unpacked** → select this folder
 
 ## Development
 
-To modify or enhance the extension:
+```bash
+npm test                                   # unit tests (Node 20+, no dependencies)
+bash scripts/package.sh                    # builds dist/experiment-detector-<version>.zip
+node scripts/live-check.mjs <url> [<url>]  # runs the real pipeline on live sites in headless Chrome
+```
 
-1. Clone the repository
-2. Make your changes to the source files
-3. Reload the extension in Chrome to test your changes
-
-## Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
+`test/pages/preview.html` renders the popup from test fixtures. Serve the repo root (`python3 -m http.server`) and open it.
 
 ## Credits
 
 - Extension icons: [Ab test icons created by nangicon - Flaticon](https://www.flaticon.com/free-icons/ab-test)
+- By [Pritul Patel](https://www.linkedin.com/in/pritul-patel) · © Sigma Squared LLC
 
 ## License
 
-MIT License - feel free to use this code in your own projects. 
+MIT License
