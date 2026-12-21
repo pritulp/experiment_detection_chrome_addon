@@ -1,0 +1,1852 @@
+{
+ "url": "https://www.builder.io/",
+ "host": "www.builder.io",
+ "ts": 1797826129487,
+ "globals": {
+  "OptanonWrapper": "[present]",
+  "__reactRouterManifest": "[present]",
+  "__AMPLITUDE__": "[present]",
+  "OneTrust": "[present]",
+  "google_tag_manager": "[present]",
+  "google_tag_data": "[present]",
+  "_linkedin_data_partner_id": "[present]",
+  "GoogleAnalyticsObject": "[present]",
+  "fbq": "[present]",
+  "gaGlobal": "[present]",
+  "lintrk": "[present]",
+  "UET": "[present]",
+  "_hsp": "[present]",
+  "_hsq": "[present]",
+  "uetq": "[present]",
+  "webpackChunk_segment_analytics_next": "[present]",
+  "analyticsWriteKey": "[present]",
+  "AnalyticsNext": "[present]"
+ },
+ "globalKeys": [
+  "__reactRouterContext",
+  "OneTrustStub",
+  "OptanonWrapper",
+  "dataLayer",
+  "__reactRouterManifest",
+  "__reactRouterVersion",
+  "__reactRouterRouteModules",
+  "OtTrustedType",
+  "regeneratorRuntime",
+  "__reactRouterDataRouter",
+  "MotionIsMounted",
+  "__AMPLITUDE__",
+  "OnetrustActiveGroups",
+  "OptanonActiveGroups",
+  "otStubData",
+  "Optanon",
+  "OneTrust",
+  "google_tag_manager",
+  "postscribe",
+  "google_tag_manager_external",
+  "google_tag_data",
+  "_linkedin_data_partner_id",
+  "GoogleAnalyticsObject",
+  "ga",
+  "script",
+  "signals",
+  "unify",
+  "initApollo",
+  "rdt",
+  "fbq",
+  "_fbq",
+  "dreamdata",
+  "vector",
+  "oaiq",
+  "twq",
+  "onYouTubeIframeAPIReady",
+  "gaGlobal",
+  "lintrk",
+  "UET",
+  "UET_init",
+  "UET_push",
+  "_hsp",
+  "_hsq",
+  "_paq",
+  "_hstc_ran",
+  "__hsUserToken",
+  "expireDateTime",
+  "_hstc_loaded",
+  "SignalsSDK",
+  "__global__",
+  "uetq",
+  "webpackChunk_segment_analytics_next",
+  "__SEGMENT_INSPECTOR__",
+  "analyticsWriteKey",
+  "AnalyticsNext",
+  "trackingFunctions",
+  "webinsights",
+  "insightsuetq"
+ ],
+ "vendorApi": {},
+ "resources": [
+  "https://www.builder.io/assets/manifest-da9280d8.js",
+  "https://www.builder.io/assets/entry.client-Dea18zb-.js",
+  "https://www.builder.io/assets/LaunchDarklyContext-B5REVF-4.js",
+  "https://cdn.jsdelivr.net/npm/@builder.io/persist-attribution@latest/dist/persist-attribution.min.js",
+  "https://cdn.cookielaw.org/consent/c1ac8074-fbe7-4bc7-b3ac-8daf0e65345f/OtAutoBlock.js",
+  "https://cdn.cookielaw.org/scripttemplates/otSDKStub.js",
+  "https://geolocation.onetrust.com/cookieconsentpub/v1/geo/location",
+  "https://api.amplitude.com/",
+  "https://app.launchdarkly.com/sdk/goals/615353df27e723246ce15b07",
+  "https://app.launchdarkly.com/sdk/evalx/615353df27e723246ce15b07/contexts/<redacted>",
+  "https://cdn.builder.io/api/v3/content/url-redirects",
+  "https://www.googletagmanager.com/gtm.js?id=GTM-N3WSTXZ",
+  "https://www.googletagmanager.com/gtag/js?id=G-E99TSF9TKP",
+  "https://www.googletagmanager.com/gtag/js?id=AW-620819849",
+  "https://snap.licdn.com/li.lms-analytics/insight.min.js",
+  "https://www.google-analytics.com/analytics.js",
+  "https://bat.bing.com/bat.js",
+  "https://analytics.ahrefs.com/analytics.js",
+  "https://www.redditstatic.com/ads/pixel.js",
+  "https://connect.facebook.net/en_US/fbevents.js",
+  "https://cdn.dreamdata.cloud/scripts/analytics/next/dreamdata.min.js",
+  "https://static.ads-twitter.com/uwt.js",
+  "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/620819849/",
+  "https://js.hs-banner.com/v2/5149643/banner.js",
+  "https://builder.io/api/v1/event",
+  "https://events.launchdarkly.com/events/bulk/615353df27e723246ce15b07"
+ ],
+ "scripts": [
+  "https://js.hs-banner.com/v2/5149643/banner.js",
+  "https://connect.facebook.net/en_US/fbevents.js",
+  "https://bat.bing.com/bat.js",
+  "https://www.google-analytics.com/analytics.js",
+  "https://snap.licdn.com/li.lms-analytics/insight.min.js",
+  "https://www.googletagmanager.com/gtag/js?id=AW-620819849",
+  "https://www.googletagmanager.com/gtag/js?id=G-E99TSF9TKP",
+  "https://cdn.jsdelivr.net/npm/@builder.io/persist-attribution@latest/dist/persist-attribution.min.js",
+  "https://cdn.cookielaw.org/scripttemplates/202405.1.0/otBannerSdk.js",
+  "https://www.googletagmanager.com/gtm.js?id=GTM-N3WSTXZ",
+  "https://cdn.cookielaw.org/scripttemplates/otSDKStub.js"
+ ],
+ "cookies": {
+  "b_visitor": "<redacted>",
+  "builder.landing": "<redacted>",
+  "_gcl_au": "<redacted>",
+  "_ga": "<redacted>",
+  "dd_anonymous_id": "<redacted>",
+  "signals-sdk-user-id": "<redacted>",
+  "signals-sdk-session-id": "<redacted>",
+  "_fbp": "<redacted>",
+  "amp_7fde7d": "<redacted>",
+  "OptanonConsent": "<redacted>",
+  "_ga_E99TSF9TKP": "<redacted>",
+  "_rdt_uuid": "<redacted>",
+  "_uetsid": "<redacted>",
+  "_uetvid": "<redacted>"
+ },
+ "local": {
+  "_uetvid_exp": "<redacted>",
+  "ld:$anonUserId": "<redacted>",
+  "ld:615353df27e723246ce15b07:$diagnostics": "<redacted>",
+  "_gcl_ls": "<redacted>",
+  "_uetsid": "<redacted>",
+  "lastExternalReferrerTime": "<redacted>",
+  "apolloAnonId": "<redacted>",
+  "dd_anonymous_id": "<redacted>",
+  "li_adsId": "<redacted>",
+  "amplitude_unsent_7fde7dd0840ef022362781347d9fc798": "<redacted>"
+ },
+ "session": {
+  "react-router-scroll-positions": "<redacted>",
+  "_cltk": "<redacted>"
+ },
+ "dataLayer": [
+  {
+   "event": "gtm.js"
+  },
+  {
+   "event": "OneTrustLoaded"
+  },
+  {
+   "event": "OptanonLoaded"
+  },
+  {
+   "event": "OneTrustGroupsUpdated"
+  },
+  {
+   "event": "gtm.dom"
+  },
+  {
+   "event": "gtm.load"
+  }
+ ],
+ "inline": [],
+ "dom": [],
+ "refetched": [
+  {
+   "url": "https://app.launchdarkly.com/sdk/evalx/615353df27e723246ce15b07/contexts/<redacted>",
+   "body": {
+    "agent-credit-alert-enabled": {
+     "value": true,
+     "variation": 0
+    },
+    "agent-git-policy": {
+     "value": true,
+     "variation": 0
+    },
+    "agent-native-design-as-editor": {
+     "value": false,
+     "variation": 1
+    },
+    "agent-native-design-mode": {
+     "value": false,
+     "variation": 1
+    },
+    "agent-native-fast-first-turn": {
+     "value": true,
+     "variation": 0
+    },
+    "agent-native-onboarding": {
+     "value": true,
+     "variation": 0
+    },
+    "agent-native-onboarding-first-turn-gate": {
+     "value": true,
+     "variation": 0
+    },
+    "ai-changes-summary": {
+     "value": false,
+     "variation": 1
+    },
+    "ai-generate-based-on-existing-content": {
+     "value": false,
+     "variation": 1
+    },
+    "ai-generate-mini-app": {
+     "value": true,
+     "variation": 0
+    },
+    "ai-generate-tailwind": {
+     "value": false,
+     "variation": 1
+    },
+    "ai-generation": {
+     "value": true,
+     "variation": 0
+    },
+    "ai-modify": {
+     "value": true,
+     "variation": 0
+    },
+    "ai-modify-as-diff": {
+     "value": false,
+     "variation": 1
+    },
+    "ai-modify-generated-code": {
+     "value": false,
+     "variation": 1
+    },
+    "ai-paginate-code-gen": {
+     "value": true,
+     "variation": 0
+    },
+    "all-mcp-servers": {
+     "value": false,
+     "variation": 1
+    },
+    "allow-environment-model-field-edit-in-sync": {
+     "value": false,
+     "variation": 1
+    },
+    "allow-not-operator-for-targeting-enums": {
+     "value": true,
+     "variation": 0
+    },
+    "allow-private-response-caching": {
+     "value": false,
+     "variation": 1
+    },
+    "api-backed-branches-list": {
+     "value": true,
+     "variation": 0
+    },
+    "apply-new-page-views-overage-price": {
+     "value": false,
+     "variation": 1
+    },
+    "auto-model-clarified-label": {
+     "value": false,
+     "variation": 1
+    },
+    "auto-model-claude-haiku-45": {
+     "value": false,
+     "variation": 1
+    },
+    "auto-model-gpt5": {
+     "value": true,
+     "variation": 0
+    },
+    "auto-model-gpt5-codex": {
+     "value": false,
+     "variation": 1
+    },
+    "auto-model-gpt5-mini": {
+     "value": false,
+     "variation": 1
+    },
+    "auto-model-grok-code-fast-near-limit": {
+     "value": false,
+     "variation": 1
+    },
+    "auto-model-quota-optimization": {
+     "value": false,
+     "variation": 1
+    },
+    "background-agents-api": {
+     "value": true,
+     "variation": 0
+    },
+    "bad-import-warning-threshold": {
+     "value": 100,
+     "variation": 1
+    },
+    "bandwidth-pageviews-alert-enabled": {
+     "value": true,
+     "variation": 0
+    },
+    "beta-redirect-internal-builder-employees": {
+     "value": false,
+     "variation": 1
+    },
+    "block-level-personalization": {
+     "value": true,
+     "variation": 0
+    },
+    "businessEmailSignupIncentive": {
+     "value": true,
+     "variation": 0
+    },
+    "can-use-figma-component-mapping": {
+     "value": false,
+     "variation": 1
+    },
+    "charge-for-fix-errors": {
+     "value": "charge",
+     "variation": 0
+    },
+    "chat-element-annotations": {
+     "value": false,
+     "variation": 1
+    },
+    "chat-only-mode-toggle": {
+     "value": false,
+     "variation": 1
+    },
+    "chat-voice-input": {
+     "value": false,
+     "variation": 1
+    },
+    "claude-default-model-codegen": {
+     "value": true,
+     "variation": 0
+    },
+    "claude-fable": {
+     "value": false,
+     "variation": 1
+    },
+    "claude-sonnet-45": {
+     "value": true,
+     "variation": 0
+    },
+    "claw-agent-chat": {
+     "value": false,
+     "variation": 1
+    },
+    "code-mode": {
+     "value": true,
+     "variation": 0
+    },
+    "codegen-bop-tool": {
+     "value": false,
+     "variation": 1
+    },
+    "codegen-free-sonnet-first-prompt": {
+     "value": true,
+     "variation": 0
+    },
+    "codegen-free-terra-first-prompt": {
+     "value": true,
+     "variation": 0
+    },
+    "codegen-haiku-default-effort": {
+     "value": "medium",
+     "variation": 0
+    },
+    "codegen-luna-default-effort": {
+     "value": "medium",
+     "variation": 0
+    },
+    "codegen-multi-file": {
+     "value": true,
+     "variation": 0
+    },
+    "content-api-chunked-response": {
+     "value": true,
+     "variation": 0
+    },
+    "content-api-fetch-content-by-id-from-cache": {
+     "value": false,
+     "variation": 1
+    },
+    "content-api-incomplete-response-signal": {
+     "value": true,
+     "variation": 0
+    },
+    "content-api-max-depth-level": {
+     "value": 5,
+     "variation": 0
+    },
+    "content-api-mongo-dual-read": {
+     "value": false,
+     "variation": 1
+    },
+    "content-api-numeric-strings": {
+     "value": false,
+     "variation": 1
+    },
+    "content-api-on-mongo": {
+     "value": false,
+     "variation": 1
+    },
+    "content-api-strict-urlpath-targeting": {
+     "value": false,
+     "variation": 1
+    },
+    "content-api-validate-by-id-delivery": {
+     "value": false,
+     "variation": 1
+    },
+    "content-folders": {
+     "value": true,
+     "variation": 0
+    },
+    "content-list-validation": {
+     "value": true,
+     "variation": 0
+    },
+    "convert-image-to-code": {
+     "value": false,
+     "variation": 1
+    },
+    "design-system-intelligence": {
+     "value": true,
+     "variation": 0
+    },
+    "develop-use-completion-api": {
+     "value": true,
+     "variation": 0
+    },
+    "develop-use-diff-actions": {
+     "value": true,
+     "variation": 0
+    },
+    "develop-use-latest-haiku-model": {
+     "value": false,
+     "variation": 1
+    },
+    "develop-use-latest-sonnet-model": {
+     "value": false,
+     "variation": 1
+    },
+    "disable-firestore-redis-cache-write": {
+     "value": false,
+     "variation": 1
+    },
+    "disable-project-env-var-editing": {
+     "value": true,
+     "variation": 0
+    },
+    "dsi-create-template": {
+     "value": false,
+     "variation": 1
+    },
+    "dsi-kube-ensure-container": {
+     "value": true,
+     "variation": 0
+    },
+    "dsi-tier-usage": {
+     "value": true,
+     "variation": 0
+    },
+    "editor-ai-ask-user-tool": {
+     "value": false,
+     "variation": 1
+    },
+    "editor-ai-confirmation-mode-toggle": {
+     "value": false,
+     "variation": 1
+    },
+    "editor-integration-cli": {
+     "value": false,
+     "variation": 1
+    },
+    "email-code-output": {
+     "value": true,
+     "variation": 0
+    },
+    "enable-ado-fusion": {
+     "value": true,
+     "variation": 0
+    },
+    "enable-agent-native-starter": {
+     "value": false,
+     "variation": 1
+    },
+    "enable-aws-vpc-configurations": {
+     "value": true,
+     "variation": 0
+    },
+    "enable-bitbucket-enterprise-for-fusion": {
+     "value": true,
+     "variation": 0
+    },
+    "enable-bitbucket-for-fusion": {
+     "value": true,
+     "variation": 0
+    },
+    "enable-branches-PR-status-polling": {
+     "value": true,
+     "variation": 0
+    },
+    "enable-convert-png-to-jpeg": {
+     "value": true,
+     "variation": 0
+    },
+    "enable-environment-workflows-flag": {
+     "value": false,
+     "variation": 1
+    },
+    "enable-fusion-starter-templates": {
+     "value": true,
+     "variation": 0
+    },
+    "enable-fusion-ui-context-optimization": {
+     "value": true,
+     "variation": 0
+    },
+    "enable-github-enterprise-for-fusion": {
+     "value": true,
+     "variation": 0
+    },
+    "enable-gitlab-enterprise-for-fusion": {
+     "value": true,
+     "variation": 0
+    },
+    "enable-gitlab-for-fusion": {
+     "value": true,
+     "variation": 0
+    },
+    "enable-model-mismatch-dialog-flag": {
+     "value": false,
+     "variation": 1
+    },
+    "enable-required-checks-for-locales": {
+     "value": true,
+     "variation": 0
+    },
+    "enable-vpc-configurations": {
+     "value": true,
+     "variation": 0
+    },
+    "enable-workspaces": {
+     "value": false,
+     "variation": 1
+    },
+    "enforce-hosting-site-limit-on-downgrade": {
+     "value": true,
+     "variation": 0
+    },
+    "enhanced-git-errors": {
+     "value": true,
+     "variation": 0
+    },
+    "environments-allow-model-field-hooks-override-in-environment": {
+     "value": false,
+     "variation": 1
+    },
+    "experiments-cli-only-onboarding": {
+     "value": true,
+     "variation": 0
+    },
+    "experiments-desimplify-onboarding-content-page": {
+     "value": true,
+     "variation": 0
+    },
+    "experiments-onboarding-dev-tool-cli": {
+     "value": true,
+     "variation": 0
+    },
+    "experiments-org-level": {
+     "value": true,
+     "variation": 0
+    },
+    "experiments-projects-page-redesign": {
+     "value": false,
+     "variation": 1
+    },
+    "experiments-start-trial-step": {
+     "value": true,
+     "variation": 0
+    },
+    "experiments-testing": {
+     "value": false,
+     "variation": 1
+    },
+    "experiments-tier-awareness-features": {
+     "value": false,
+     "variation": 1
+    },
+    "figma-implicit-mcp": {
+     "value": true,
+     "variation": 0
+    },
+    "figma-import-options-flow": {
+     "value": false,
+     "variation": 1
+    },
+    "folderAccessControl": {
+     "value": false,
+     "variation": 1
+    },
+    "fusion-acp-agents": {
+     "value": false,
+     "variation": 1
+    },
+    "fusion-activity-panel": {
+     "value": false,
+     "variation": 1
+    },
+    "fusion-agent-apps-walkthrough-ignore-dismissed": {
+     "value": false,
+     "variation": 1
+    },
+    "fusion-agent-tab": {
+     "value": false,
+     "variation": 1
+    },
+    "fusion-allow-branch-from-remote": {
+     "value": false,
+     "variation": 1
+    },
+    "fusion-alternative-design-mode": {
+     "value": false,
+     "variation": 1
+    },
+    "fusion-api-mcp-servers": {
+     "value": true,
+     "variation": 0
+    },
+    "fusion-api-private-key": {
+     "value": true,
+     "variation": 0
+    },
+    "fusion-api-project-templates": {
+     "value": false,
+     "variation": 1
+    },
+    "fusion-auto-fix-errors": {
+     "value": false,
+     "variation": 1
+    },
+    "fusion-auto-fix-pr": {
+     "value": false,
+     "variation": 1
+    },
+    "fusion-auto-model": {
+     "value": "ach",
+     "variation": 0
+    },
+    "fusion-auto-setup": {
+     "value": true,
+     "variation": 0
+    },
+    "fusion-auto-setup-no-interrupt-mode": {
+     "value": true,
+     "variation": 0
+    },
+    "fusion-branch-preview-picker": {
+     "value": true,
+     "variation": 0
+    },
+    "fusion-browser-agent": {
+     "value": false,
+     "variation": 1
+    },
+    "fusion-browser-automation-setting": {
+     "value": true,
+     "variation": 0
+    },
+    "fusion-builder-codes-url": {
+     "value": false,
+     "variation": 1
+    },
+    "fusion-cached-chat-history": {
+     "value": true,
+     "variation": 0
+    },
+    "fusion-chat-detail-level": {
+     "value": true,
+     "variation": 0
+    },
+    "fusion-chat-detail-level-default": {
+     "value": "minimal",
+     "variation": 0
+    },
+    "fusion-chat-detail-level-minimal-default": {
+     "value": false,
+     "variation": 1
+    },
+    "fusion-code-only-mode": {
+     "value": true,
+     "variation": 0
+    },
+    "fusion-comments": {
+     "value": true,
+     "variation": 0
+    },
+    "fusion-compact-mode-switcher": {
+     "value": false,
+     "variation": 1
+    },
+    "fusion-deepseek-v4-pro": {
+     "value": false,
+     "variation": 1
+    },
+    "fusion-design-mode-background-sync": {
+     "value": false,
+     "variation": 1
+    },
+    "fusion-design-mode-element-selection": {
+     "value": true,
+     "variation": 0
+    },
+    "fusion-design-mode-skip-selection": {
+     "value": true,
+     "variation": 0
+    },
+    "fusion-desktop-proxying": {
+     "value": true,
+     "variation": 0
+    },
+    "fusion-dev-frame-mode": {
+     "value": false,
+     "variation": 1
+    },
+    "fusion-disable-authentication-warning-modals": {
+     "value": false,
+     "variation": 1
+    },
+    "fusion-disable-figma-model-override": {
+     "value": false,
+     "variation": 1
+    },
+    "fusion-disruption-manual-message": {
+     "value": {},
+     "variation": 0
+    },
+    "fusion-enable-agent-apps-walkthrough": {
+     "value": true,
+     "variation": 0
+    },
+    "fusion-enable-ai-setup": {
+     "value": false,
+     "variation": 1
+    },
+    "fusion-enable-branching": {
+     "value": false,
+     "variation": 1
+    },
+    "fusion-enable-new-setup-panel": {
+     "value": true,
+     "variation": 0
+    },
+    "fusion-ensure-container": {
+     "value": true,
+     "variation": 0
+    },
+    "fusion-fast-path-ping": {
+     "value": true,
+     "variation": 0
+    },
+    "fusion-fireworks-models": {
+     "value": false,
+     "variation": 1
+    },
+    "fusion-gemini-4": {
+     "value": true,
+     "variation": 0
+    },
+    "fusion-hosting-custom-domains": {
+     "value": true,
+     "variation": 0
+    },
+    "fusion-hosting-enabled": {
+     "value": false,
+     "variation": 1
+    },
+    "fusion-hosting-prewarm-deploy": {
+     "value": true,
+     "variation": 0
+    },
+    "fusion-hosting-server-publish": {
+     "value": false,
+     "variation": 1
+    },
+    "fusion-interact-mode-style-tab": {
+     "value": true,
+     "variation": 0
+    },
+    "fusion-interactive-terminals": {
+     "value": true,
+     "variation": 0
+    },
+    "fusion-kube-ensure-container": {
+     "value": true,
+     "variation": 0
+    },
+    "fusion-kube-public-domain": {
+     "value": "builderio.xyz",
+     "variation": 1
+    },
+    "fusion-make-projects-public": {
+     "value": true,
+     "variation": 0
+    },
+    "fusion-minimal-mode": {
+     "value": true,
+     "variation": 0
+    },
+    "fusion-mode-value": {
+     "value": "quality-v4",
+     "variation": 1
+    },
+    "fusion-model-effort-picker": {
+     "value": true,
+     "variation": 0
+    },
+    "fusion-more-models": {
+     "value": true,
+     "variation": 0
+    },
+    "fusion-more-models-menu": {
+     "value": false,
+     "variation": 1
+    },
+    "fusion-multi-repo": {
+     "value": false,
+     "variation": 1
+    },
+    "fusion-new-cross-hair": {
+     "value": true,
+     "variation": 0
+    },
+    "fusion-plan-mode": {
+     "value": true,
+     "variation": 0
+    },
+    "fusion-pr-loom": {
+     "value": false,
+     "variation": 1
+    },
+    "fusion-privacy-mode": {
+     "value": false,
+     "variation": 1
+    },
+    "fusion-project-level-access": {
+     "value": true,
+     "variation": 0
+    },
+    "fusion-queue-messages": {
+     "value": true,
+     "variation": 0
+    },
+    "fusion-recordings-tab": {
+     "value": false,
+     "variation": 1
+    },
+    "fusion-repo-indexing-project": {
+     "value": false,
+     "variation": 1
+    },
+    "fusion-request-review": {
+     "value": true,
+     "variation": 0
+    },
+    "fusion-server-side-clone": {
+     "value": true,
+     "variation": 0
+    },
+    "fusion-server-side-pr-creation": {
+     "value": false,
+     "variation": 1
+    },
+    "fusion-shareable-url-suffix": {
+     "value": false,
+     "variation": 1
+    },
+    "fusion-show-changes-last-pushed-commit": {
+     "value": false,
+     "variation": 1
+    },
+    "fusion-show-files-changed-summary": {
+     "value": false,
+     "variation": 1
+    },
+    "fusion-show-model-used": {
+     "value": false,
+     "variation": 1
+    },
+    "fusion-show-referrals": {
+     "value": true,
+     "variation": 0
+    },
+    "fusion-sticky-user-message": {
+     "value": false,
+     "variation": 1
+    },
+    "fusion-unified-pr-dropdown": {
+     "value": true,
+     "variation": 0
+    },
+    "fusion-user-prs-merged-metrics": {
+     "value": false,
+     "variation": 1
+    },
+    "fusion-vertex-maas-glm": {
+     "value": false,
+     "variation": 1
+    },
+    "fusion-virtualized-transcript": {
+     "value": false,
+     "variation": 1
+    },
+    "fusion-zero-proxying": {
+     "value": false,
+     "variation": 1
+    },
+    "generated-code-show-typescript": {
+     "value": true,
+     "variation": 0
+    },
+    "git-enterprise-error-dialog": {
+     "value": false,
+     "variation": 1
+    },
+    "github-projects": {
+     "value": true,
+     "variation": 0
+    },
+    "global-symbols": {
+     "value": false,
+     "variation": 1
+    },
+    "gpt5-codex-model": {
+     "value": true,
+     "variation": 0
+    },
+    "gzipping-blocksString": {
+     "value": false,
+     "variation": 1
+    },
+    "hide-accepted-lines-in-insights": {
+     "value": true,
+     "variation": 0
+    },
+    "hide-branch-privacy-features": {
+     "value": true,
+     "variation": 0
+    },
+    "hide-project-settings-secret-env-vars": {
+     "value": true,
+     "variation": 0
+    },
+    "home-prompt-chips": {
+     "value": false,
+     "variation": 1
+    },
+    "homepage-chats-to-fusion": {
+     "value": true,
+     "variation": 0
+    },
+    "hosted-skills": {
+     "value": true,
+     "variation": 0
+    },
+    "import-from-web-v2": {
+     "value": false,
+     "variation": 1
+    },
+    "include-import-easy-with-absolute": {
+     "value": true,
+     "variation": 0
+    },
+    "jira-ticket-assessment": {
+     "value": false,
+     "variation": 1
+    },
+    "jsx-editor-edit-as-tailwind": {
+     "value": true,
+     "variation": 0
+    },
+    "legacy-output-code": {
+     "value": false,
+     "variation": 1
+    },
+    "llm-cost-optimized": {
+     "value": false,
+     "variation": 1
+    },
+    "llm-gateway-admin-ui": {
+     "value": true,
+     "variation": 0
+    },
+    "llm-rate-limit-conservation": {
+     "value": false,
+     "variation": 1
+    },
+    "llm-use-gpt-4": {
+     "value": true,
+     "variation": 0
+    },
+    "llm-use-simple-semantic-replace": {
+     "value": false,
+     "variation": 1
+    },
+    "local-preview-fix": {
+     "value": false,
+     "variation": 1
+    },
+    "locale-permissions": {
+     "value": true,
+     "variation": 0
+    },
+    "mcp": {
+     "value": true,
+     "variation": 0
+    },
+    "mcp-airtable": {
+     "value": true,
+     "variation": 0
+    },
+    "mcp-atlassian": {
+     "value": true,
+     "variation": 0
+    },
+    "mcp-builder-oauth": {
+     "value": true,
+     "variation": 0
+    },
+    "mcp-figma": {
+     "value": false,
+     "variation": 1
+    },
+    "mcp-google-ads": {
+     "value": false,
+     "variation": 1
+    },
+    "mcp-hubspot": {
+     "value": false,
+     "variation": 1
+    },
+    "mcp-netlify": {
+     "value": true,
+     "variation": 0
+    },
+    "mcp-prisma": {
+     "value": true,
+     "variation": 0
+    },
+    "mcp-server-v2": {
+     "value": true,
+     "variation": 0
+    },
+    "mcp-stripe": {
+     "value": true,
+     "variation": 0
+    },
+    "mcp-supabase": {
+     "value": true,
+     "variation": 0
+    },
+    "mcp-v2-oauth-flow": {
+     "value": false,
+     "variation": 1
+    },
+    "mcp-vercel": {
+     "value": false,
+     "variation": 1
+    },
+    "mcp-zapier": {
+     "value": true,
+     "variation": 0
+    },
+    "minimum-desktop-app-version": {
+     "value": "0.5.2",
+     "variation": 0
+    },
+    "minimum-devtools-version": {
+     "value": "1.0.0",
+     "variation": 0
+    },
+    "modern-ui-tour": {
+     "value": false,
+     "variation": 1
+    },
+    "native-assistant": {
+     "value": true,
+     "variation": 0
+    },
+    "native-mobile-sidecar": {
+     "value": false,
+     "variation": 1
+    },
+    "new-ai-credit-pricing": {
+     "value": true,
+     "variation": 0
+    },
+    "new-branch-use-background-agent": {
+     "value": true,
+     "variation": 0
+    },
+    "new-builder-cli": {
+     "value": true,
+     "variation": 0
+    },
+    "oauth-jwt-kms-signing": {
+     "value": true,
+     "variation": 0
+    },
+    "onboarding-completion-via-api": {
+     "value": false,
+     "variation": 1
+    },
+    "onboarding-import-via-api": {
+     "value": false,
+     "variation": 1
+    },
+    "onboarding-settings-via-api": {
+     "value": false,
+     "variation": 1
+    },
+    "only-use-sonnet-for-enterprise": {
+     "value": false,
+     "variation": 1
+    },
+    "parallel-branches": {
+     "value": true,
+     "variation": 0
+    },
+    "persist-billing-period-on-activation": {
+     "value": true,
+     "variation": 0
+    },
+    "personal-access-tokens": {
+     "value": true,
+     "variation": 0
+    },
+    "pr-feed-page": {
+     "value": false,
+     "variation": 1
+    },
+    "pr-review-uis": {
+     "value": true,
+     "variation": 0
+    },
+    "preserve-recurrence-on-push": {
+     "value": true,
+     "variation": 0
+    },
+    "preview-access-control": {
+     "value": false,
+     "variation": 1
+    },
+    "product-access-control": {
+     "value": false,
+     "variation": 1
+    },
+    "project-card-new-branch-popover": {
+     "value": true,
+     "variation": 0
+    },
+    "project-import-flow": {
+     "value": false,
+     "variation": 1
+    },
+    "project-settings-v2": {
+     "value": true,
+     "variation": 0
+    },
+    "projects-spawn-setup-agent-queue": {
+     "value": false,
+     "variation": 1
+    },
+    "projects-use-branches-collection": {
+     "value": true,
+     "variation": 0
+    },
+    "projects-use-github-server-token": {
+     "value": false,
+     "variation": 1
+    },
+    "publish-agent-enabled": {
+     "value": true,
+     "variation": 0
+    },
+    "pylon-external-account-id": {
+     "value": false,
+     "variation": 1
+    },
+    "pylon-nps": {
+     "value": false,
+     "variation": 1
+    },
+    "pylon-sso": {
+     "value": true,
+     "variation": 0
+    },
+    "pylon-widget": {
+     "value": true,
+     "variation": 0
+    },
+    "real-time-branches": {
+     "value": true,
+     "variation": 0
+    },
+    "recurring-scheduling": {
+     "value": true,
+     "variation": 0
+    },
+    "recurring-scheduling-variant-containers": {
+     "value": true,
+     "variation": 0
+    },
+    "ref-editor-state-ui": {
+     "value": true,
+     "variation": 0
+    },
+    "replace-develop-with-fusion": {
+     "value": true,
+     "variation": 0
+    },
+    "require-team-plan-for-reviews": {
+     "value": true,
+     "variation": 0
+    },
+    "scope-add-blocks": {
+     "value": false,
+     "variation": 1
+    },
+    "separate-cms-vcp": {
+     "value": true,
+     "variation": 0
+    },
+    "service-disruption-manual-message": {
+     "value": {},
+     "variation": 0
+    },
+    "show-allow-users-to-join-spaces-option": {
+     "value": false,
+     "variation": 1
+    },
+    "show-artboard-mode-toggle-in-editor": {
+     "value": true,
+     "variation": 0
+    },
+    "show-bad-import-warning": {
+     "value": true,
+     "variation": 0
+    },
+    "show-branches-kanban": {
+     "value": false,
+     "variation": 1
+    },
+    "show-branches-tab": {
+     "value": true,
+     "variation": 0
+    },
+    "show-desktop-app-prompt": {
+     "value": true,
+     "variation": 0
+    },
+    "show-gap-drag-handles": {
+     "value": true,
+     "variation": 0
+    },
+    "show-in-app-ai-assistant": {
+     "value": true,
+     "variation": 0
+    },
+    "show-in-app-ai-assistant-pt-1": {
+     "value": false,
+     "variation": 1
+    },
+    "show-local-projects-tab": {
+     "value": true,
+     "variation": 0
+    },
+    "show-locale-grouping": {
+     "value": false,
+     "variation": 1
+    },
+    "show-model-editor-ai-instructions": {
+     "value": true,
+     "variation": 0
+    },
+    "show-model-picker-in-chat-input": {
+     "value": true,
+     "variation": 0
+    },
+    "show-network-connectivity-ui": {
+     "value": true,
+     "variation": 0
+    },
+    "show-network-speed-warning": {
+     "value": false,
+     "variation": 1
+    },
+    "show-new-environment-resync-panel": {
+     "value": true,
+     "variation": 0
+    },
+    "show-pr-reviewer-settings": {
+     "value": true,
+     "variation": 0
+    },
+    "show-project-creator-in-views": {
+     "value": true,
+     "variation": 0
+    },
+    "show-project-setup-wizard-in-settings": {
+     "value": false,
+     "variation": 1
+    },
+    "show-pull-requests-tab": {
+     "value": true,
+     "variation": 0
+    },
+    "show-quality-review-wizard": {
+     "value": false,
+     "variation": 1
+    },
+    "show-rollover-credits-in-chart": {
+     "value": true,
+     "variation": 0
+    },
+    "show-unpublished-indicator": {
+     "value": true,
+     "variation": 0
+    },
+    "show-user-limit-panel": {
+     "value": true,
+     "variation": 0
+    },
+    "show-view-only-role": {
+     "value": false,
+     "variation": 1
+    },
+    "show-vscode": {
+     "value": false,
+     "variation": 1
+    },
+    "signup-api-enable-space-public-join": {
+     "value": false,
+     "variation": 1
+    },
+    "signup-ip-blocklist": {
+     "value": [
+      "<redacted>"
+     ],
+     "variation": 3
+    },
+    "simplified-onboarding": {
+     "value": false,
+     "variation": 1
+    },
+    "site-structure-tab": {
+     "value": false,
+     "variation": 1
+    },
+    "skip-branch-prompt": {
+     "value": true,
+     "variation": 0
+    },
+    "skip-onboarding-questions-on-server-startup": {
+     "value": false,
+     "variation": 1
+    },
+    "skip-restricted-domains-check": {
+     "value": false,
+     "variation": 1
+    },
+    "smartling-exclude-commerce-layer-fields": {
+     "value": false,
+     "variation": 1
+    },
+    "smartling-per-locale-delivery": {
+     "value": false,
+     "variation": 1
+    },
+    "smartling-skip-stale-translation-keys": {
+     "value": false,
+     "variation": 1
+    },
+    "smartling-variant-translation": {
+     "value": false,
+     "variation": 1
+    },
+    "space-insights": {
+     "value": true,
+     "variation": 0
+    },
+    "space-settings-v2": {
+     "value": true,
+     "variation": 0
+    },
+    "space-usage-page": {
+     "value": false,
+     "variation": 1
+    },
+    "sso-login-required-for-super-admins": {
+     "value": true,
+     "variation": 0
+    },
+    "sso-sign-in-guard": {
+     "value": false,
+     "variation": 1
+    },
+    "sso-sync-ad-groups-on-login": {
+     "value": true,
+     "variation": 0
+    },
+    "sso-use-ad-groups": {
+     "value": false,
+     "variation": 1
+    },
+    "stable-video-asset-urls": {
+     "value": "optin",
+     "variation": 1
+    },
+    "strict-email-verification": {
+     "value": true,
+     "variation": 0
+    },
+    "strict-email-verification-builder-only": {
+     "value": true,
+     "variation": 0
+    },
+    "sync-folder-hierarchy-on-push": {
+     "value": false,
+     "variation": 1
+    },
+    "sync-recurrence-schedule-on-env-push": {
+     "value": false,
+     "variation": 1
+    },
+    "unified-git-auth": {
+     "value": false,
+     "variation": 1
+    },
+    "use-agent-native-session-recorder": {
+     "value": false,
+     "variation": 1
+    },
+    "use-ai-to-add-classes-to-fast-code": {
+     "value": false,
+     "variation": 1
+    },
+    "use-big-query-for-monitoring": {
+     "value": true,
+     "variation": 0
+    },
+    "use-big-query-logs-for-content-events": {
+     "value": false,
+     "variation": 1
+    },
+    "use-credit-grants": {
+     "value": false,
+     "variation": 1
+    },
+    "use-fine-tuned-model": {
+     "value": true,
+     "variation": 0
+    },
+    "use-firebase-app-hosting-for-site": {
+     "value": true,
+     "variation": 0
+    },
+    "use-last-activity-at-sorting": {
+     "value": true,
+     "variation": 0
+    },
+    "use-new-codegen-usage-api": {
+     "value": true,
+     "variation": 0
+    },
+    "use-new-project-creation-flow": {
+     "value": true,
+     "variation": 0
+    },
+    "use-playground-in-onboarding": {
+     "value": true,
+     "variation": 0
+    },
+    "use-signup-api-v2": {
+     "value": true,
+     "variation": 0
+    },
+    "use-v2-fusion-project-setup": {
+     "value": true,
+     "variation": 0
+    },
+    "use-vcp-preview-flow": {
+     "value": true,
+     "variation": 0
+    },
+    "use-vcp-simple-editing-mode": {
+     "value": false,
+     "variation": 1
+    },
+    "user-profile-v2": {
+     "value": true,
+     "variation": 0
+    },
+    "v2-ss-publish-ui": {
+     "value": true,
+     "variation": 0
+    },
+    "variant-container-creation-permission": {
+     "value": false,
+     "variation": 1
+    },
+    "vcp-cli-sync-flow": {
+     "value": false,
+     "variation": 1
+    },
+    "vcp-design-update": {
+     "value": false,
+     "variation": 1
+    },
+    "vcp-native-code-output": {
+     "value": true,
+     "variation": 0
+    },
+    "vertexai-gemini-3-0-pro": {
+     "value": true,
+     "variation": 0
+    },
+    "web-app-allow-environment-force-push": {
+     "value": false,
+     "variation": 1
+    },
+    "web-app-allow-insights-custom-dashboard": {
+     "value": false,
+     "variation": 1
+    },
+    "web-app-allowedfiletypes-check-in-assetpicker": {
+     "value": false,
+     "variation": 1
+    },
+    "web-app-annual-allotment-reset": {
+     "value": false,
+     "variation": 1
+    },
+    "web-app-asset-bulk-actions": {
+     "value": true,
+     "variation": 0
+    },
+    "web-app-asset-library-root-folder-filter": {
+     "value": false,
+     "variation": 1
+    },
+    "web-app-audit-space-access-logging": {
+     "value": false,
+     "variation": 1
+    },
+    "web-app-auto-topup": {
+     "value": false,
+     "variation": 1
+    },
+    "web-app-customize-breakpoints": {
+     "value": true,
+     "variation": 0
+    },
+    "web-app-device-insight-filter": {
+     "value": false,
+     "variation": 1
+    },
+    "web-app-display-tier-awareness-banner": {
+     "value": false,
+     "variation": 1
+    },
+    "web-app-display-vcp-v3-plans": {
+     "value": true,
+     "variation": 0
+    },
+    "web-app-display-version-tab-for-non-page-models": {
+     "value": false,
+     "variation": 1
+    },
+    "web-app-ds-lite": {
+     "value": true,
+     "variation": 0
+    },
+    "web-app-enable-editor-bottom-handler": {
+     "value": false,
+     "variation": 1
+    },
+    "web-app-enable-inline-editor-previews": {
+     "value": false,
+     "variation": 1
+    },
+    "web-app-enable-localized-required-field-evaluation": {
+     "value": false,
+     "variation": 1
+    },
+    "web-app-enable-org-teams": {
+     "value": false,
+     "variation": 1
+    },
+    "web-app-enable-referenced-symbol-validations": {
+     "value": false,
+     "variation": 1
+    },
+    "web-app-enable-timezone-scheduling": {
+     "value": true,
+     "variation": 0
+    },
+    "web-app-enable-translation": {
+     "value": false,
+     "variation": 1
+    },
+    "web-app-enforce-required-subfields-in-custom-components": {
+     "value": false,
+     "variation": 1
+    },
+    "web-app-enterprise-fusion-trial": {
+     "value": false,
+     "variation": 1
+    },
+    "web-app-enterprise-trial-popover": {
+     "value": true,
+     "variation": 0
+    },
+    "web-app-field-validations-revamp": {
+     "value": true,
+     "variation": 0
+    },
+    "web-app-focus-options-tab-on-edit-click": {
+     "value": false,
+     "variation": 1
+    },
+    "web-app-freeze-fixes": {
+     "value": true,
+     "variation": 0
+    },
+    "web-app-homepage": {
+     "value": true,
+     "variation": 0
+    },
+    "web-app-homepage-vcp-insights": {
+     "value": false,
+     "variation": 1
+    },
+    "web-app-insights-metadata-csv-export": {
+     "value": false,
+     "variation": 1
+    },
+    "web-app-layer-locking-rollout": {
+     "value": false,
+     "variation": 1
+    },
+    "web-app-new-error-dialogs": {
+     "value": true,
+     "variation": 0
+    },
+    "web-app-new-getting-started-flow": {
+     "value": true,
+     "variation": 0
+    },
+    "web-app-onboarding-two-cards": {
+     "value": false,
+     "variation": 1
+    },
+    "web-app-only-display-cms-v-7-plans": {
+     "value": false,
+     "variation": 1
+    },
+    "web-app-only-display-cms-v-9-plans": {
+     "value": true,
+     "variation": 0
+    },
+    "web-app-organization-bandwidth": {
+     "value": true,
+     "variation": 0
+    },
+    "web-app-organizations-insights-v2": {
+     "value": true,
+     "variation": 0
+    },
+    "web-app-overage-purchase": {
+     "value": false,
+     "variation": 1
+    },
+    "web-app-query-data-request-optimisation": {
+     "value": true,
+     "variation": 0
+    },
+    "web-app-reference-state-fixes": {
+     "value": false,
+     "variation": 1
+    },
+    "web-app-show-prorated-amount-due": {
+     "value": true,
+     "variation": 0
+    },
+    "web-app-space-kind-selector": {
+     "value": true,
+     "variation": 0
+    },
+    "web-app-structured-query-metrics": {
+     "value": false,
+     "variation": 1
+    },
+    "web-app-subscription-cancellation": {
+     "value": true,
+     "variation": 0
+    },
+    "web-app-subscription-flow": {
+     "value": true,
+     "variation": 0
+    },
+    "web-app-subscription-proration": {
+     "value": false,
+     "variation": 1
+    },
+    "web-app-usage-by-billing-cycle": {
+     "value": true,
+     "variation": 0
+    },
+    "web-app-use-billing-api": {
+     "value": true,
+     "variation": 0
+    },
+    "web-app-use-debounced-edits": {
+     "value": false,
+     "variation": 1
+    },
+    "web-app-use-fusion-ga-pricing": {
+     "value": true,
+     "variation": 0
+    },
+    "web-app-use-reset-content": {
+     "value": true,
+     "variation": 0
+    },
+    "web-app-use-sidebar-onboarding-checklist": {
+     "value": true,
+     "variation": 0
+    },
+    "web-app-use-v-3-content-api": {
+     "value": true,
+     "variation": 0
+    },
+    "web-app-variant-container-permission": {
+     "value": false,
+     "variation": 1
+    },
+    "web-app-view-tickets": {
+     "value": false,
+     "variation": 1
+    },
+    "web-elastic-search-for-query-data": {
+     "value": false,
+     "variation": 1
+    },
+    "webapp-content-duplication": {
+     "value": false,
+     "variation": 1
+    },
+    "webapp-custom-component-errors-block-publish": {
+     "value": false,
+     "variation": 1
+    },
+    "webapp-enable-seo-friendly-asset-urls": {
+     "value": true,
+     "variation": 0
+    },
+    "webapp-fast-deep-equal": {
+     "value": false,
+     "variation": 1
+    },
+    "webapp-fix-spurious-publish-update": {
+     "value": false,
+     "variation": 1
+    },
+    "webapp-hasDraftChanges": {
+     "value": false,
+     "variation": 1
+    },
+    "webapp-map-editor-duplicate-key-validation": {
+     "value": true,
+     "variation": 0
+    },
+    "webapp-onboarding-before-verify-cms-v11": {
+     "value": true,
+     "variation": 0
+    },
+    "webapp-paginate-users": {
+     "value": true,
+     "variation": 0
+    },
+    "webapp-refactor-folder-content-fetch": {
+     "value": true,
+     "variation": 0
+    },
+    "webapp-restart-workflow-when-edits": {
+     "value": false,
+     "variation": 1
+    },
+    "webapp-show-only-enterprise-for-publish": {
+     "value": true,
+     "variation": 0
+    },
+    "webapp-stripe-payment-element": {
+     "value": true,
+     "variation": 0
+    },
+    "webapp-stripe-payment-element-update-method": {
+     "value": true,
+     "variation": 0
+    },
+    "webapp-stripe-subscription-tax": {
+     "value": true,
+     "variation": 0
+    },
+    "webapp-workflow-webhook-events": {
+     "value": false,
+     "variation": 1
+    },
+    "write-api-block-bad-actors": {
+     "value": false,
+     "variation": 1
+    },
+    "write-api-clear-publish-flags": {
+     "value": false,
+     "variation": 1
+    },
+    "write-to-content-metrics-in-track-api": {
+     "value": true,
+     "variation": 0
+    }
+   }
+  }
+ ],
+ "net": null,
+ "errors": []
+}

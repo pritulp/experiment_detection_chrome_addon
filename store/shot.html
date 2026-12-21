@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Store screenshot</title>
+<link rel="stylesheet" href="../popup.css">
+<style>
+  html, body { width: 1280px; height: 800px; max-height: none; overflow: hidden; margin: 0; }
+  body { background: linear-gradient(135deg, #f5f3ee 0%, #e9e4da 100%); display: flex; align-items: center; justify-content: center; gap: 72px; }
+  .copy { width: 440px; font-family: Inter, -apple-system, system-ui, sans-serif; color: #1c1917; }
+  .copy h1 { font-size: 44px; line-height: 1.08; letter-spacing: -1.2px; margin: 0 0 18px; }
+  .copy p { font-size: 19px; line-height: 1.45; color: #57534e; margin: 0; }
+  .frame { width: 380px; height: 720px; overflow: hidden; background: var(--shell); border-radius: 16px; box-shadow: 0 30px 70px -20px rgba(28,25,23,.45); }
+</style></head>
+<body>
+  <div class="copy"><h1 id="h"></h1><p id="p"></p></div>
+  <div class="frame" id="f"></div>
+  <script type="module">
+    import { analyze } from '../src/engine.js';
+    import { renderSummary } from '../src/ui/summary.js';
+    import { renderEvidence } from '../src/ui/evidence.js';
+    const q = new URLSearchParams(location.search);
+    // Real capture, anonymized: no real site's name or IDs appear in store images.
+    const text = await fetch('../test/fixtures/builder-raw.json').then((r) => r.text());
+    const raw = JSON.parse(text.replace(/builder\.io/gi, 'shop.example.com').replace(/builder/gi, 'shop')
+      .replace(/evalx\/[0-9a-f]{24}/gi, 'evalx/000000000000000000000000'));
+    const report = analyze(raw);
+    const f = document.getElementById('f');
+    if (q.get('v') === 'evidence') {
+      f.innerHTML = renderEvidence(report, report.headline[0].id, 'experiments', false);
+      h.textContent = 'See the evidence, not just a guess';
+      p.textContent = 'Every signal is rated strong, medium or weak, with the experiments and feature flags this browser was assigned.';
+    } else {
+      f.innerHTML = renderSummary(report, { scannedAt: Date.now() });
+      h.textContent = 'How does this site experiment?';
+      p.textContent = 'One click shows the A/B testing, feature-flag and product-experimentation platforms a site runs, third-party or built in-house, plus its analytics stack.';
+    }
+    document.body.dataset.ready = '1';
+  </script>
+</body></html>
