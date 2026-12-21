@@ -1,264 +1,136 @@
-// Function to create a card for platforms, tag managers, or analytics tools
-function createCard(item) {
-    const card = document.createElement('div');
-    card.className = 'platform-card';
-    
-    const name = document.createElement('div');
-    name.className = 'platform-name';
-    
-    const nameText = document.createElement('span');
-    nameText.textContent = item.name.charAt(0).toUpperCase() + item.name.slice(1);
-    name.appendChild(nameText);
-    
-    const badge = document.createElement('span');
-    badge.className = 'type-badge';
-    badge.textContent = item.type;
-    name.appendChild(badge);
-    
-    const detail = document.createElement('div');
-    detail.className = 'platform-detail';
-    
-    // Add different details based on the type
-    if (item.identificationMethods) {
-        detail.textContent = `ID Methods: ${item.identificationMethods.map(m => m.type).join(', ')}`;
-    } else if (item.source) {
-        detail.textContent = `Source: ${item.source}`;
-    }
-    
-    card.appendChild(name);
-    card.appendChild(detail);
-    return card;
+// Popup controller: scan the active tab → analyze → render summary / evidence.
+
+import { collect } from './src/collector.js';
+import { buildCollectorConfig } from './src/registry.js';
+import { analyze } from './src/engine.js';
+import { renderSummary } from './src/ui/summary.js';
+import { renderEvidence } from './src/ui/evidence.js';
+import { enableDeepScan, disableDeepScan, syncDeepScan, needsReload } from './src/deepscan.js';
+
+const BLOCKED_HOSTS = /^(chromewebstore\.google\.com|chrome\.google\.com|microsoftedge\.microsoft\.com)$/i;
+
+/** Pages Chrome won't let an extension script, or that make no sense to scan. */
+export function isScannable(url) {
+  let u;
+  try { u = new URL(url); } catch { return false; }
+  if (u.protocol !== 'https:' && u.protocol !== 'http:') return false;
+  if (BLOCKED_HOSTS.test(u.hostname) && (u.hostname !== 'chrome.google.com' || u.pathname.startsWith('/webstore'))) return false;
+  if (/\.pdf$/i.test(u.pathname)) return false;
+  return true;
 }
 
-// Function to create experiments table
-function createExperimentsTable(experiments) {
-    if (!experiments || experiments.length === 0) {
-        const noData = document.createElement('div');
-        noData.className = 'no-data';
-        noData.textContent = 'No active experiments detected';
-        return noData;
-    }
-
-    const table = document.createElement('table');
-    
-    // Create header
-    const thead = document.createElement('thead');
-    const headerRow = document.createElement('tr');
-    ['Name', 'Type', 'ID', 'Variation', 'Randomization'].forEach(text => {
-        const th = document.createElement('th');
-        th.textContent = text;
-        headerRow.appendChild(th);
-    });
-    thead.appendChild(headerRow);
-    table.appendChild(thead);
-    
-    // Create body
-    const tbody = document.createElement('tbody');
-    experiments.forEach(exp => {
-        const row = document.createElement('tr');
-        
-        // Name cell
-        const nameCell = document.createElement('td');
-        nameCell.textContent = exp.name;
-        nameCell.title = exp.name;
-        
-        // Type cell
-        const typeCell = document.createElement('td');
-        const type = exp.type || 'experiment';
-        typeCell.textContent = type.charAt(0).toUpperCase() + type.slice(1);
-        typeCell.title = type;
-        
-        // ID cell
-        const idCell = document.createElement('td');
-        idCell.textContent = exp.id;
-        idCell.title = exp.id;
-        
-        // Variation cell
-        const variationCell = document.createElement('td');
-        variationCell.textContent = exp.variation;
-        variationCell.title = exp.variation;
-
-        // Randomization cell
-        const randomizationCell = document.createElement('td');
-        let randomization = 'Unknown';
-        if (exp.identificationMethods) {
-            const methods = exp.identificationMethods.map(m => m.type);
-            if (methods.includes('userID')) randomization = 'User ID';
-            else if (methods.includes('cookieID')) randomization = 'Cookie';
-            else if (methods.includes('visitorID')) randomization = 'Visitor';
-            else if (methods.includes('stableID')) randomization = 'Stable ID';
-            else randomization = methods[0];
-        }
-        randomizationCell.textContent = randomization;
-        randomizationCell.title = randomization;
-        
-        row.appendChild(nameCell);
-        row.appendChild(typeCell);
-        row.appendChild(idCell);
-        row.appendChild(variationCell);
-        row.appendChild(randomizationCell);
-        
-        tbody.appendChild(row);
-    });
-    table.appendChild(tbody);
-    
-    return table;
+/** Reject if the promise has not settled within ms. */
+export function withTimeout(promise, ms, message) {
+  return new Promise((resolve, reject) => {
+    const t = setTimeout(() => reject(new Error(message)), ms);
+    Promise.resolve(promise).then((v) => { clearTimeout(t); resolve(v); }, (e) => { clearTimeout(t); reject(e); });
+  });
 }
 
-// Function to create a section with no data
-function createNoDataSection(message) {
-    const noData = document.createElement('div');
-    noData.className = 'no-data';
-    noData.textContent = message;
-    return noData;
+const SCAN_TIMEOUT_MS = 6000;
+
+const state = {
+  tabId: null, raw: null, report: null, deepScan: false, needsReload: false, scannedAt: 0,
+  screen: 'main', evidenceId: null, view: 'experiments', showAll: false, query: '',
+};
+
+const app = () => document.getElementById('app');
+
+function message(title, body, retry) {
+  app().innerHTML = `<div class="message"><b>${title}</b><p>${body}</p>${retry ? '<button class="primary" data-action="rescan">↻ Try again</button>' : ''}</div>`;
 }
 
-// Function to update the UI with detection results
-function updateUI(results) {
-    console.log('Updating UI with results:', results);
-    
-    // Update counters
-    document.getElementById('tms-count').textContent = results.tagManagers?.length || 0;
-    document.getElementById('analytics-count').textContent = results.analyticsTools?.length || 0;
-    document.getElementById('platforms-count').textContent = results.platforms?.length || 0;
-    document.getElementById('experiments-count').textContent = results.experiments?.length || 0;
-    
-    // Update tag managers
-    const tagManagersContainer = document.getElementById('tagmanagers-container');
-    tagManagersContainer.innerHTML = '';
-    if (!results.tagManagers || results.tagManagers.length === 0) {
-        tagManagersContainer.appendChild(createNoDataSection('No tag managers detected'));
-    } else {
-        results.tagManagers.forEach(tm => {
-            tagManagersContainer.appendChild(createCard(tm));
-        });
-    }
-    
-    // Update analytics tools
-    const analyticsContainer = document.getElementById('analytics-container');
-    analyticsContainer.innerHTML = '';
-    if (!results.analyticsTools || results.analyticsTools.length === 0) {
-        analyticsContainer.appendChild(createNoDataSection('No analytics tools detected'));
-    } else {
-        results.analyticsTools.forEach(tool => {
-            analyticsContainer.appendChild(createCard(tool));
-        });
-    }
-    
-    // Update platforms
-    const platformsContainer = document.getElementById('platforms-container');
-    platformsContainer.innerHTML = '';
-    if (!results.platforms || results.platforms.length === 0) {
-        platformsContainer.appendChild(createNoDataSection('No experimentation platforms detected'));
-    } else {
-        results.platforms.forEach(platform => {
-            platformsContainer.appendChild(createCard(platform));
-        });
-    }
-    
-    // Update experiments
-    const experimentsContainer = document.getElementById('experiments-container');
-    experimentsContainer.innerHTML = '';
-    experimentsContainer.appendChild(createExperimentsTable(results.experiments));
-    
-    // Add note if present
-    if (results.note) {
-        const note = document.createElement('div');
-        note.className = 'note';
-        note.textContent = results.note;
-        experimentsContainer.appendChild(note);
-    }
+function skeleton() {
+  app().innerHTML = `<div class="skeleton" aria-busy="true" aria-label="Scanning">
+    <div class="sk sk-line short"></div><div class="sk sk-hero"></div>
+    <div class="sk-row"><div class="sk sk-cell"></div><div class="sk sk-cell"></div><div class="sk sk-cell"></div></div>
+    <div class="sk sk-card"></div><div class="sk sk-card tall"></div></div>`;
 }
 
-// Function to show error message
-function showError(message) {
-    console.error('Showing error:', message);
-    const containers = [
-        'tagmanagers-container',
-        'analytics-container',
-        'platforms-container',
-        'experiments-container'
-    ];
-    containers.forEach(containerId => {
-        const container = document.getElementById(containerId);
-        container.innerHTML = '';
-        container.appendChild(createNoDataSection(message));
-    });
-    
-    // Reset counters
-    ['tms-count', 'analytics-count', 'platforms-count', 'experiments-count'].forEach(id => {
-        document.getElementById(id).textContent = '0';
-    });
+function render() {
+  if (!state.report) return;
+  app().innerHTML = state.screen === 'evidence'
+    ? renderEvidence(state.report, state.evidenceId, state.view, state.showAll, state.query)
+    : renderSummary(state.report, state);
 }
 
-// Function to check if content script is already injected
-function isContentScriptInjected(tabId) {
-    return new Promise((resolve) => {
-        chrome.tabs.sendMessage(tabId, { type: 'PING' }, response => {
-            resolve(!chrome.runtime.lastError && response === 'PONG');
-        });
-    });
+async function scan() {
+  skeleton();
+  try {
+    const [res] = await withTimeout(chrome.scripting.executeScript({
+      target: { tabId: state.tabId }, world: 'MAIN', func: collect, args: [buildCollectorConfig()],
+    }), SCAN_TIMEOUT_MS, 'scan timed out');
+    state.raw = res && res.result;
+    if (!state.raw) throw new Error('no result');
+    state.report = analyze(state.raw, { deepScan: state.deepScan });
+    state.needsReload = needsReload(state.raw, state.deepScan);
+    state.scannedAt = Date.now();
+    state.screen = 'main';
+    render();
+  } catch (e) {
+    console.error('Experiment Detector scan failed', e);
+    message('Something went wrong scanning this page.', 'The page may still be loading, or it blocked the scan.', true);
+  }
 }
 
-// Function to inject content script if not already injected
-async function injectContentScriptIfNeeded(tabId) {
-    const isInjected = await isContentScriptInjected(tabId);
-    if (!isInjected) {
-        await chrome.scripting.executeScript({
-            target: { tabId },
-            files: ['content.js']
-        });
-        // Small delay to ensure script is initialized
-        await new Promise(resolve => setTimeout(resolve, 100));
-    }
+async function onAction(el) {
+  const action = el.dataset.action;
+  if (action === 'rescan') return scan();
+  if (action === 'evidence') {
+    Object.assign(state, { screen: 'evidence', evidenceId: el.dataset.id, view: 'experiments', showAll: false, query: '' });
+    return render();
+  }
+  if (action === 'back') { state.screen = 'main'; return render(); }
+  if (action === 'view') { Object.assign(state, { view: el.dataset.view, showAll: false, query: '' }); return render(); }
+  if (action === 'more') { state.showAll = true; return render(); }
+  if (action === 'reload') { await chrome.tabs.reload(state.tabId); window.close(); }
+  return undefined;
 }
 
-// Function to get experiments data
-function getExperimentsData(tabId) {
-    return new Promise((resolve, reject) => {
-        chrome.tabs.sendMessage(tabId, { type: "GET_EXPERIMENTS" }, function(response) {
-            if (chrome.runtime.lastError) {
-                reject(chrome.runtime.lastError);
-            } else {
-                resolve(response);
-            }
-        });
-    });
+async function onDeepScanToggle(input) {
+  if (input.checked) {
+    const on = await enableDeepScan(); // inside the user gesture, so Chrome can prompt
+    state.deepScan = on;
+    state.needsReload = on;
+    if (!on) input.checked = false;
+  } else {
+    await disableDeepScan();
+    state.deepScan = false;
+    state.needsReload = false;
+  }
+  if (state.report) state.report = analyze(state.raw, { deepScan: state.deepScan });
+  render();
 }
 
-// Main initialization
-document.addEventListener('DOMContentLoaded', async () => {
-    try {
-        // Get the active tab
-        const tabs = await chrome.tabs.query({active: true, currentWindow: true});
-        const activeTab = tabs[0];
-        
-        // Check if we can access the tab
-        if (!activeTab || !activeTab.url || activeTab.url.startsWith('chrome://')) {
-            showError('Cannot scan this page. Try a different website.');
-            return;
-        }
+async function init() {
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('[data-action]');
+    if (!el || el.dataset.action === 'deepscan' || el.dataset.action === 'search') return;
+    onAction(el);
+  });
+  document.addEventListener('change', (e) => {
+    if (e.target.matches('input[data-action="deepscan"]')) onDeepScanToggle(e.target);
+  });
+  document.addEventListener('input', (e) => {
+    if (!e.target.matches('input[data-action="search"]')) return;
+    state.query = e.target.value;
+    state.showAll = true;
+    const pos = e.target.selectionStart;
+    render();
+    const box = document.querySelector('input[data-action="search"]');
+    if (box) { box.focus(); box.setSelectionRange(pos, pos); }
+  });
 
-        console.log('Scanning tab:', activeTab.url);
+  try { state.deepScan = await syncDeepScan(); } catch { state.deepScan = false; }
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  if (!tab || !isScannable(tab.url || '')) {
+    message("Can't scan this page.", 'Open a regular website and try again.', false);
+    return;
+  }
+  state.tabId = tab.id;
+  scan();
+}
 
-        try {
-            await injectContentScriptIfNeeded(activeTab.id);
-            console.log('Content script ready');
-            
-            const response = await getExperimentsData(activeTab.id);
-            console.log('Got response:', response);
-            
-            if (response && response.data) {
-                updateUI(response.data);
-            } else {
-                showError('No experiment data detected.');
-            }
-        } catch (err) {
-            console.error('Error:', err);
-            showError('Unable to scan this page. Try refreshing.');
-        }
-    } catch (err) {
-        console.error('Main error:', err);
-        showError('An error occurred. Please try again.');
-    }
-}); 
+if (typeof document !== 'undefined' && typeof chrome !== 'undefined' && chrome.scripting) {
+  document.addEventListener('DOMContentLoaded', init);
+}

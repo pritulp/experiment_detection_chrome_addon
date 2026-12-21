@@ -1,12 +1,10 @@
 {
   "manifest_version": 3,
   "name": "Experiment Detector",
-  "version": "1.0",
-  "description": "Detects A/B testing and experimentation platforms running on websites",
-  "permissions": [
-    "activeTab",
-    "scripting"
-  ],
+  "version": "2.0.0",
+  "description": "See which experimentation and feature-flag platforms a website runs: third-party vendors or an in-house platform.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "optional_host_permissions": ["<all_urls>"],
   "action": {
     "default_popup": "popup.html",
     "default_icon": {
@@ -20,4 +18,4 @@
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   }
-} 
+}

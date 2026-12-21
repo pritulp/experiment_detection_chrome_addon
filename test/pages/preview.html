@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Popup preview (dev only)</title>
+  <link rel="stylesheet" href="../../popup.css">
+  <style>
+    html, body { width: auto; max-height: none; overflow: visible; }
+    body { background: #e7e5e0; padding: 24px; }
+    .grid { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+    .frame { width: 380px; background: var(--shell); border-radius: 12px; box-shadow: 0 20px 50px -12px rgba(28,25,23,.35); overflow: hidden; }
+    .cap { font: 600 12px Inter, system-ui; color: #44403c; margin: 0 0 6px; }
+  </style>
+</head>
+<body>
+  <div class="grid" id="grid"></div>
+  <script type="module">
+    import { analyze } from '../../src/engine.js';
+    import { renderSummary } from '../../src/ui/summary.js';
+    import { renderEvidence } from '../../src/ui/evidence.js';
+    const grid = document.getElementById('grid');
+    const add = (cap, html) => grid.insertAdjacentHTML('beforeend', `<div><p class="cap">${cap}</p><div class="frame">${html}</div></div>`);
+    const st = { deepScan: false, needsReload: false, scannedAt: Date.now() };
+    for (const [name, file] of [['builder.io', 'builder-raw.json'], ['ebay.com', 'ebay-raw.json']]) {
+      const raw = await fetch(`../fixtures/${file}`).then((r) => r.json());
+      const report = analyze(raw);
+      add(`${name} · summary`, renderSummary(report, st));
+      add(`${name} · evidence`, renderEvidence(report, report.headline[0].id, 'experiments', false));
+    }
+  </script>
+</body>
+</html>
