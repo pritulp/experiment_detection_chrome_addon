@@ -19,9 +19,14 @@ export function renderEvidence(report, platformId, view = 'experiments', showAll
   const c = report.platforms.find((x) => x.id === platformId) || report.platforms[0];
   if (!c) return '<header class="ev-head"><button class="link" data-action="back">‹ Back</button><b>Evidence</b></header><p class="empty">Nothing to show.</p>';
 
-  const others = report.platforms.filter((x) => x.id !== c.id);
-  const switcher = others.length
-    ? `<div class="switcher">${[c, ...others].map((x) => `<button class="chip${x.id === c.id ? ' on' : ''}" data-action="evidence" data-id="${esc(x.id)}">${tile(x, 'xs')}${esc(x.kind === 'inhouse' ? 'In-house' : x.name)}</button>`).join('')}</div>`
+  const all = report.platforms;
+  const tabs = all.length > 1
+    ? `<nav class="ptabs" role="tablist" aria-label="Detected platforms">
+        <div class="ptabs-h">${all.length} platforms found <span>· tap to switch</span></div>
+        <div class="ptabs-row">${all.map((x) => {
+          const on = x.id === c.id;
+          return `<button class="ptab${on ? ' on' : ''}" role="tab" aria-selected="${on}" data-action="evidence" data-id="${esc(x.id)}">${tile(x, 'md')}<span class="ptab-t"><b>${esc(x.kind === 'inhouse' ? 'In-house' : x.name)}</b>${bars(x.bars, 'sm', x.bars >= 2 ? 'ok' : 'weak')}</span></button>`;
+        }).join('')}</div></nav>`
     : '';
   const category = c.kind === 'inhouse' ? 'Built in-house' : (c.categories.map((k) => CATEGORY[k]).filter(Boolean).join(', ') || 'Vendor');
 
@@ -42,8 +47,7 @@ export function renderEvidence(report, platformId, view = 'experiments', showAll
   const empty = shown.length ? '' : `<div class="empty">${q ? 'No matches.' : `No ${view === 'flags' ? 'flags' : 'experiments'} exposed to this browser.`}</div>`;
 
   return `
-    <header class="ev-head"><button class="link" data-action="back">‹ Back</button><b>Evidence</b><span class="host">${esc(report.host)}</span></header>
-    ${switcher}
+    <header class="ev-head"><button class="link" data-action="back">‹ Back</button><b>Evidence</b><span class="host">${esc(report.host)}</span>${tabs}</header>
     <div class="who-row">${tile(c, 'lg')}<div class="who-text"><div class="n">${esc(c.name)}${c.product ? ` <span class="product">· ${esc(c.product)}</span>` : ''}</div>
       <div class="s">${esc(category)} · ${esc(c.label || 'No evidence')} · ${plural(c.signals.length, 'signal', 'signals')}</div></div>${bars(c.bars, 'sm', c.bars >= 2 ? 'ok' : 'weak')}</div>
     <h4 class="section-h">How we know</h4>

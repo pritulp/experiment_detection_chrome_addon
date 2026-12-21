@@ -85,3 +85,17 @@ test('withTimeout rejects a promise that takes too long', async () => {
   await assert.rejects(withTimeout(new Promise(() => {}), 50, 'scan timed out'), /scan timed out/);
   assert.equal(await withTimeout(Promise.resolve(7), 50, 'x'), 7);
 });
+
+test('renderEvidence: several platforms → a labeled tab bar, current tab selected', () => {
+  const html = renderEvidence(builder, 'inhouse', 'experiments', false);
+  assert.match(html, /<nav class="ptabs" role="tablist" aria-label="Detected platforms">/);
+  assert.ok(html.includes('2 platforms found'));
+  const tabs = [...html.matchAll(/<button class="ptab( on)?" role="tab" aria-selected="(true|false)" data-action="evidence" data-id="([^"]+)"/g)]
+    .map((m) => [m[3], m[2]]);
+  assert.deepEqual(tabs, [['launchdarkly', 'false'], ['inhouse', 'true']]);
+  assert.ok(!html.includes('class="chip'));
+});
+
+test('renderEvidence: a single platform → no tab bar', () => {
+  assert.ok(!renderEvidence(ebay, 'inhouse', 'experiments', false).includes('role="tablist"'));
+});
