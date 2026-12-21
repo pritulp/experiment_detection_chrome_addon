@@ -88,6 +88,6 @@ export function renderSummary(report, state = {}) {
       </div>
       <label class="toggle"><input type="checkbox" data-action="deepscan"${state.deepScan ? ' checked' : ''}>
         <span class="switch"></span><span><b>Deep scan</b> catches more on sites that hide their tools</span></label>
-      <div class="credit">by <a href="https://www.linkedin.com/in/pritul-patel" target="_blank" rel="noopener">Pritul Patel</a> · © Sigma Squared LLC</div>
+      <div class="credit">by <a href="https://www.linkedin.com/in/pritul-patel" target="_blank" rel="noopener">Pritul Patel</a></div>
     </footer>`;
 }

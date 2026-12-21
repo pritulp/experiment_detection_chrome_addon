@@ -38,10 +38,11 @@ test('renderSummary builder.io', () => {
   const html = renderSummary(builder, state);
   for (const s of ['EXPERIMENTATION ON THIS SITE', 'LaunchDarkly', 'Strong evidence', 'Feature flags / gating', 'Web A/B testing',
     'Product experimentation', 'In-house tooling', 'None seen', 'Marketing &amp; analytics stack', 'See evidence', 'Deep scan',
-    'Pritul Patel', 'Sigma Squared LLC']) {
+    'Pritul Patel']) {
     assert.ok(html.includes(s), s);
   }
   assert.equal((hero(html).match(/class="bar on/g) || []).length, 5);
+  assert.ok(!/Sigma Squared|©/.test(html), 'no copyright line in the footer');
 });
 
 test('renderSummary none verdict and deep-scan hint', () => {
