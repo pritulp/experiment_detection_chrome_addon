@@ -8,7 +8,7 @@ Screenshots (1280×800): `store/screenshot-summary.png`, `store/screenshot-evide
 **Summary** (from the manifest, 132 characters max):
 See which experimentation and feature-flag platforms a website runs: third-party vendors or an in-house platform.
 
-**Description** (plain text; paste as is):
+**Description** (plain text; paste as is). Keep brand names to a few examples: a full vendor list was rejected as keyword spam ("Yellow Argon") on 2026-12-21.
 
 ```
 See how any website experiments
@@ -23,12 +23,10 @@ What you see
 • The experiments and feature flags your browser was assigned, with their names, IDs and the variant you got, kept in separate tabs.
 • The site's marketing and analytics stack: analytics, CDP, tag manager, session replay, marketing pixels and consent tools.
 
-What it detects (38 experimentation platforms)
-• Web A/B testing: Optimizely Web, VWO, AB Tasty, Kameleoon, Adobe Target, Dynamic Yield, Convert, Monetate, SiteSpect, ABlyft, Webtrends Optimize, Mutiny, Intellimize, Unbounce Smart Traffic, Omniconvert, Oracle Maxymiser, Evolv AI, Conductrics, Varify.io.
-• Feature flags: LaunchDarkly, Split (Harness FME), Flagsmith, Unleash, ConfigCat, DevCycle, Flipt, CloudBees Feature Management, Firebase Remote Config, AWS AppConfig, Vercel Flags, Hypertune.
-• Product experimentation: Statsig, Eppo, GrowthBook, PostHog, Amplitude Experiment, Optimizely Feature Experimentation, ABsmartly.
+What it detects
+• Web A/B testing tools, feature-flag services and product experimentation platforms: 38 in all, including Optimizely, LaunchDarkly and Statsig.
 • In-house platforms: experiment data the site serves itself, with no vendor script behind it.
-• Marketing and analytics stack (37 tools): Google Analytics, Adobe Analytics, Amplitude, Mixpanel, Segment, Google Tag Manager, Adobe Launch, Tealium, Hotjar, FullStory, Microsoft Clarity, HubSpot, Marketo, OneTrust and more.
+• The marketing and analytics stack: 37 common analytics, CDP, tag manager, session replay, marketing and consent tools.
 
 Great for
 • Marketers: see how other companies test and personalize their sites.
