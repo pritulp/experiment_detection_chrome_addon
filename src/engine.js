@@ -33,7 +33,7 @@ function finish(c) {
 }
 
 function howFor(c) {
-  if (c.kind === 'inhouse') return 'Their own experiment assignments are served from the site itself, with no third-party SDK.';
+  if (c.kind === 'inhouse') return 'Experiments are assigned by their own servers, with no third-party script on the page.';
   if (c.signals.some((s) => s.kind === 'code' && s.text === 'SDK bundled into their own code')) {
     return 'Bundled inside their own app code, so it looks in-house.';
   }

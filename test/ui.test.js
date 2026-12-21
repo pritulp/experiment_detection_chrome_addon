@@ -141,3 +141,8 @@ test('renderEvidence lists assigned experiments before unassigned ones', () => {
   const order = [...renderEvidence(r, 'inhouse', 'experiments', true).matchAll(/<div class="id mono">([^<·]+)/g)].map((m) => m[1].trim());
   assert.deepEqual(order, ['b_test', 'd_test', 'a_test', 'c_test']);
 });
+
+test('in-house evidence carries the server-side SDK caveat', () => {
+  assert.ok(renderEvidence(ebay, 'inhouse', 'experiments', false).includes('server-side SDK'));
+  assert.ok(!renderEvidence(builder, 'launchdarkly', 'experiments', false).includes('server-side SDK'));
+});

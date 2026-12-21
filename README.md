@@ -17,7 +17,7 @@ A Chrome extension that shows how any website experiments. Open it on a site to 
 
 **Product experimentation:** Statsig, Eppo, GrowthBook, PostHog, Amplitude Experiment, Optimizely Feature Experimentation, AB Tasty Feature Experimentation (Flagship), Kameleoon Full Stack, VWO Feature Management, ABsmartly.
 
-**In-house platforms:** first-party experiment data with no vendor behind it. Examples are experiment/variant lists embedded in the page, experiment variables on `window`, the site's own assignment API (with Deep scan), and exposure events in the dataLayer. Detection uses page signals only, never the site's domain name.
+**In-house platforms:** first-party experiment data with no vendor behind it. Examples are experiment/variant lists embedded in the page, experiment variables on `window`, the site's own assignment API (with Deep scan), and exposure events in the dataLayer. Detection uses page signals only, never the site's domain name. A vendor SDK that runs only on the site's servers looks the same from the browser, so an in-house verdict carries that caveat.
 
 ## Deep scan
 

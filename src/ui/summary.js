@@ -1,6 +1,6 @@
 // Main screen: what experimentation the site runs.
 
-import { esc, bars, tile, plural } from './dom.js';
+import { esc, bars, tile, plural, INHOUSE_CAVEAT } from './dom.js';
 
 const CHECK_ROWS = [
   ['flags', 'Feature flags / gating'],
@@ -29,6 +29,7 @@ function hero(report, state) {
     const n = a.signals.length;
     body = `<div class="big">${tile(a, 'lg')}<span>${esc(a.name)}</span>${second}</div>
       <p class="hero-how">${esc(a.how)}</p>
+      ${report.headline.some((x) => x.kind === 'inhouse') ? `<p class="caveat">${esc(INHOUSE_CAVEAT)}</p>` : ''}
       <div class="confidence">${bars(a.bars, 'lg')}<div><b>${esc(a.label)}</b><small>${plural(n, 'independent signal', 'independent signals')} ${n === 1 ? 'found' : 'agree'}</small></div></div>`;
   }
   const hint = report.deepScanHint && !state.deepScan ? '<p class="hint">Deep scan would catch more here.</p>' : '';

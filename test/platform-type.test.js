@@ -24,3 +24,15 @@ test('no sales or vendor-affiliated wording anywhere in the summary', () => {
   }
   assert.equal('opportunity' in analyze(load('ebay-raw.json')), false);
 });
+
+const CAVEAT = "Could also be a vendor's server-side SDK, which isn't visible from the browser.";
+test('in-house verdicts carry the server-side SDK caveat; vendor-only ones do not', () => {
+  const ebay = analyze(load('ebay-raw.json'));
+  const builder = analyze(load('builder-raw.json'));
+  assert.ok(renderSummary(ebay, {}).includes(CAVEAT.replaceAll("'", '&#39;')));
+  assert.ok(!renderSummary(builder, {}).includes('server-side SDK'));
+  const mixed = { ...builder, verdict: 'mixed', headline: [builder.headline[0], ebay.headline[0]] };
+  assert.ok(renderSummary(mixed, {}).includes('server-side SDK'));
+  assert.doesNotMatch(ebay.headline[0].how, /no third-party SDK/);
+  assert.equal(ebay.headline[0].how, 'Experiments are assigned by their own servers, with no third-party script on the page.');
+});

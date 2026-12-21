@@ -26,4 +26,7 @@ export function tile(v, size = 'md') {
   return `<span class="tile ${size}" style="background:${color(v && v.color)}">${esc(v && v.mono)}</span>`;
 }
 
+/** In-house can't be told apart from a vendor SDK running on their servers. */
+export const INHOUSE_CAVEAT = "Could also be a vendor's server-side SDK, which isn't visible from the browser.";
+
 export const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;

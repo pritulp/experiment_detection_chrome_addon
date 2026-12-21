@@ -1,6 +1,6 @@
 // Evidence drill-down: how we know, and what they're running.
 
-import { esc, bars, tile, plural } from './dom.js';
+import { esc, bars, tile, plural, INHOUSE_CAVEAT } from './dom.js';
 
 const PAGE = 5;
 const SEARCH_THRESHOLD = 20;
@@ -55,6 +55,7 @@ export function renderEvidence(report, platformId, view = 'experiments', showAll
     <header class="ev-head"><button class="link" data-action="back">‹ Back</button><b>Evidence</b><span class="host">${esc(report.host)}</span>${tabs}</header>
     <div class="who-row">${tile(c, 'lg')}<div class="who-text"><div class="n">${esc(c.name)}${c.product ? ` <span class="product">· ${esc(c.product)}</span>` : ''}</div>
       <div class="s">${esc(category)} · ${esc(c.label || 'No evidence')} · ${plural(c.signals.length, 'signal', 'signals')}</div></div>${bars(c.bars, 'sm', c.bars >= 2 ? 'ok' : 'weak')}</div>
+    ${c.kind === 'inhouse' ? `<p class="ev-caveat">${esc(INHOUSE_CAVEAT)}</p>` : ''}
     <h4 class="section-h">How we know</h4>
     <div class="card how">${signals}</div>
     <h4 class="section-h">What they're running <span>this visitor's assignment</span></h4>
