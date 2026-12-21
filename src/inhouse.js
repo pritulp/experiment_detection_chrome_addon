@@ -36,7 +36,7 @@ function extractEntries(data, container, depth = 0, out = []) {
       if (flagKey !== undefined && 'value' in el) { out.push({ key: String(flagKey), value: el.value, container }); continue; }
       const ef = Object.keys(el).find((k) => EXP_FIELD.test(k));
       const vf = Object.keys(el).find((k) => VAR_FIELD.test(k));
-      if (ef && vf && el[ef] !== undefined && el[vf] !== undefined) {
+      if (ef && vf && el[ef] !== undefined && el[ef] !== null && el[vf] !== undefined) {
         out.push({ key: String(el[ef]), variant: el[vf], experimentId: el.experimentId ?? el.experiment_id, container, pair: true });
         continue;
       }
@@ -59,7 +59,7 @@ function extractEntries(data, container, depth = 0, out = []) {
 
 function entryToItem(e) {
   if (e.pair) {
-    const i = { key: e.key, name: humanize(e.key), type: 'experiment', variant: displayVariant(e.variant) };
+    const i = { key: e.key, name: humanize(e.key), type: 'experiment', variant: e.variant === null || e.variant === '' ? '' : displayVariant(e.variant) };
     if (e.experimentId !== undefined) i.experimentId = String(e.experimentId);
     return i;
   }
@@ -87,6 +87,12 @@ function itemsFrom(data, container, claimedItems) {
 /** Strong = ≥2 experiment-shaped entries, or any entry carrying a concrete experiment ID. */
 function isStrongSet(items) {
   return items.filter((i) => i.type === 'experiment').length >= 2 || items.some((i) => i.experimentId);
+}
+
+/** Experiments named but none carrying a variant: proof of a test program, not of who runs it. */
+function isUnassignedList(items) {
+  const exps = items.filter((i) => i.type === 'experiment');
+  return exps.length > 0 && exps.every((i) => !i.variant);
 }
 
 function findTreatmentNames(value, path, depth = 0) {
@@ -123,7 +129,8 @@ export function detectInhouse(raw, claimed) {
     if (!list.some((i) => i.type === 'experiment')) continue;
     addItems(list);
     const detail = `inline script · "${frag.container}" (${list.length} entries)`;
-    add('inline', isStrongSet(list) ? 'strong' : 'medium', 'Experiment assignments embedded in the page', detail);
+    if (isUnassignedList(list)) add('inline', 'medium', 'Experiment names listed in the page, none assigned to this visitor', detail);
+    else add('inline', isStrongSet(list) ? 'strong' : 'medium', 'Experiment assignments embedded in the page', detail);
   }
 
   // Page globals not claimed by a vendor.

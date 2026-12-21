@@ -35,16 +35,21 @@ export function renderEvidence(report, platformId, view = 'experiments', showAll
       <span class="str ${esc(s.strength)}">${STRENGTH[s.strength] || ''}</span></div>`).join('');
 
   const experiments = c.items.filter((i) => i.type === 'experiment');
-  let list = view === 'flags' ? c.items : experiments;
+  const flags = c.items.filter((i) => i.type !== 'experiment');
+  const both = experiments.length > 0 && flags.length > 0;
+  const showFlags = flags.length > 0 && (view === 'flags' || !experiments.length);
+  // Assigned items first (stable), so what this visitor actually got is on top.
+  let list = (showFlags ? flags : experiments).map((i, n) => [i, n])
+    .sort((a, b) => (!a[0].variant - !b[0].variant) || a[1] - b[1]).map(([i]) => i);
   const searchable = list.length > SEARCH_THRESHOLD;
   const q = String(query || '').toLowerCase();
   if (q) list = list.filter((i) => i.key.toLowerCase().includes(q) || i.name.toLowerCase().includes(q));
   const shown = showAll ? list : list.slice(0, PAGE);
   const rows = shown.map((i) => `<div class="it"><div class="it-main"><div class="nm">${esc(i.name)}</div>
       <div class="id mono">${esc(i.key)}${i.experimentId ? ` · #${esc(i.experimentId)}` : ''}</div></div>
-      <span class="var ${variantClass(i.variant)}">${esc(i.variant || '—')}</span></div>`).join('');
+      <span class="var ${variantClass(i.variant)}">${esc(i.variant || 'Not assigned')}</span></div>`).join('');
   const more = list.length > shown.length ? `<button class="more" data-action="more">Show ${list.length - shown.length} more</button>` : '';
-  const empty = shown.length ? '' : `<div class="empty">${q ? 'No matches.' : `No ${view === 'flags' ? 'flags' : 'experiments'} exposed to this browser.`}</div>`;
+  const empty = shown.length ? '' : `<div class="empty">${q ? 'No matches.' : `No ${showFlags ? 'flags' : 'experiments'} exposed to this browser.`}</div>`;
 
   return `
     <header class="ev-head"><button class="link" data-action="back">‹ Back</button><b>Evidence</b><span class="host">${esc(report.host)}</span>${tabs}</header>
@@ -53,8 +58,10 @@ export function renderEvidence(report, platformId, view = 'experiments', showAll
     <h4 class="section-h">How we know</h4>
     <div class="card how">${signals}</div>
     <h4 class="section-h">What they're running <span>this visitor's assignment</span></h4>
-    <div class="seg"><button class="${view !== 'flags' ? 'on' : ''}" data-action="view" data-view="experiments">Experiments ${experiments.length}</button>
-      <button class="${view === 'flags' ? 'on' : ''}" data-action="view" data-view="flags">All flags ${c.items.length}</button></div>
+    ${both
+    ? `<div class="seg" role="tablist"><button class="${showFlags ? '' : 'on'}" role="tab" aria-selected="${!showFlags}" data-action="view" data-view="experiments">Experiments ${experiments.length}</button>
+      <button class="${showFlags ? 'on' : ''}" role="tab" aria-selected="${showFlags}" data-action="view" data-view="flags">Feature flags ${flags.length}</button></div>`
+    : `<div class="seg-one">${showFlags ? `Feature flags ${flags.length}` : `Experiments ${experiments.length}`}</div>`}
     ${searchable ? `<input class="search" data-action="search" type="search" placeholder="Search ${list.length} items…" value="${esc(query)}">` : ''}
     <div class="card list">${rows}${empty}${more}</div>
     <p class="note">Long or sensitive values (lists, IPs, JSON) are hidden; we show on/off or short text. Variants are the ones served to <i>this</i> browser.</p>`;

@@ -99,3 +99,21 @@ test('experiment keys already explained by a vendor never count as in-house, whe
   const c = { storage: new Set(), globals: new Set(), urls: new Set(), items: new Set(['www-ax5-bandit', 'cta-blog-test']) };
   assert.equal(detectInhouse(raw({ globals: g }), c), null);
 });
+
+test('experiment list with no variant for this visitor (Next.js data) → "Not assigned", medium, not strong', () => {
+  const experiments = ['booking-2021-12-22-mweb_remove_cta', 'acq-2026-01-21-sticky_searchbar', 'booking-2026-05-18-two_hour_minimums']
+    .map((k) => ({ experiment_key: k, variation_key: null }));
+  const r = detectInhouse(raw({ inline: [{ source: '__NEXT_DATA__', container: 'document', data: { props: { pageProps: { jotai: { experiments } } } } }] }), claimed(raw()));
+  assert.equal(r.items.length, 3);
+  assert.ok(r.items.every((i) => i.type === 'experiment' && i.variant === ''));
+  const s = sig(r, 'inline');
+  assert.equal(s.strength, 'medium');
+  assert.equal(s.text, 'Experiment names listed in the page, none assigned to this visitor');
+});
+
+test('experiment list where variants are assigned stays strong', () => {
+  const experiments = [{ experiment_key: 'a_test', variation_key: 'treatment' }, { experiment_key: 'b_test', variation_key: null }];
+  const r = detectInhouse(raw({ inline: [{ source: '__NEXT_DATA__', container: 'document', data: { experiments } }] }), claimed(raw()));
+  assert.equal(sig(r, 'inline').strength, 'strong');
+  assert.equal(sig(r, 'inline').text, 'Experiment assignments embedded in the page');
+});

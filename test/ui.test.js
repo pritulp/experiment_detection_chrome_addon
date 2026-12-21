@@ -98,5 +98,46 @@ test('renderEvidence: several platforms → a labeled tab bar, current tab selec
 });
 
 test('renderEvidence: a single platform → no tab bar', () => {
-  assert.ok(!renderEvidence(ebay, 'inhouse', 'experiments', false).includes('role="tablist"'));
+  assert.ok(!renderEvidence(ebay, 'inhouse', 'experiments', false).includes('class="ptabs"'));
+});
+
+test('renderEvidence: Experiments and Feature flags tabs are disjoint', () => {
+  const html = renderEvidence(builder, 'launchdarkly', 'flags', true);
+  assert.ok(html.includes('Experiments 8') && html.includes('Feature flags 407'));
+  assert.ok(!html.includes('All flags'));
+  const keys = (h) => [...h.matchAll(/<div class="id mono">([^<·]+)/g)].map((m) => m[1].trim());
+  const flagKeys = keys(html);
+  const expKeys = keys(renderEvidence(builder, 'launchdarkly', 'experiments', true));
+  assert.equal(flagKeys.length, 407);
+  assert.equal(expKeys.length, 8);
+  assert.ok(!expKeys.some((k) => flagKeys.includes(k)));
+});
+
+test('renderEvidence: only experiments → no tab switch, list shown under a plain count', () => {
+  const exps = [1, 2, 3].map((n) => ({ key: `exp_${n}`, name: `Exp ${n}`, type: 'experiment', variant: '' }));
+  const r = { ...ebay, platforms: [{ ...ebay.platforms[0], items: exps }] };
+  const html = renderEvidence(r, 'inhouse', 'flags', false);
+  assert.ok(!html.includes('class="seg"'));
+  assert.ok(html.includes('Experiments 3'));
+  assert.equal((html.match(/class="it"/g) || []).length, 3);
+  assert.ok(!html.includes('No flags exposed'));
+});
+
+test('unassigned experiments show "Not assigned", never "Assigned"', () => {
+  const r = { ...builder, platforms: [{ ...builder.platforms[1], items: [{ key: 'x_test', name: 'X test', type: 'experiment', variant: '' }] }] };
+  const html = renderEvidence(r, 'inhouse', 'experiments', false);
+  assert.ok(html.includes('>Not assigned<'));
+  assert.ok(!html.includes('>Assigned<'));
+});
+
+test('renderEvidence lists assigned experiments before unassigned ones', () => {
+  const items = [
+    { key: 'a_test', name: 'A test', type: 'experiment', variant: '' },
+    { key: 'b_test', name: 'B test', type: 'experiment', variant: 'treatment' },
+    { key: 'c_test', name: 'C test', type: 'experiment', variant: '' },
+    { key: 'd_test', name: 'D test', type: 'experiment', variant: 'control' },
+  ];
+  const r = { ...ebay, platforms: [{ ...ebay.platforms[0], items }] };
+  const order = [...renderEvidence(r, 'inhouse', 'experiments', true).matchAll(/<div class="id mono">([^<·]+)/g)].map((m) => m[1].trim());
+  assert.deepEqual(order, ['b_test', 'd_test', 'a_test', 'c_test']);
 });
